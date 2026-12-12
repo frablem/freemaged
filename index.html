@@ -18,7 +18,7 @@
     <meta name="twitter:description" content="Edit images privately in your browser with Freemaged.">
     <meta name="twitter:image" content="https://freemaged.fran.md/fav.ico">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#141211">
     <link rel="icon" href="fav.ico" type="image/x-icon">
 
     <script>
@@ -157,30 +157,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         :root {
             color-scheme: dark;
 
-            --bg-app: #000000;
-            --bg-panel: #000000;
-            --stage: #000000;
-            --surface-1: #0a0a0a;
-            --surface-2: #111111;
-            --surface-3: #202020;
-            --surface-input: #080808;
+            --bg-app: #141211;
+            --bg-panel: #141211;
+            /* Keep the image surround neutral for judging color and transparency. */
+            --stage: #111111;
+            --check-light: #2c2c2c;
+            --check-dark: #1e1e1e;
+            --surface-1: #1a1817;
+            --surface-2: #211e1c;
+            --surface-3: #302b28;
+            --surface-input: #191715;
 
-            --border: #303030;
-            --border-strong: #606060;
+            --border: #383430;
+            --border-strong: #756b62;
 
-            --text: #ededed;
-            --text-muted: #b0b0b0;
-            --text-dim: #858585;
+            --text: #ded6cb;
+            --text-muted: #b9afa4;
+            --text-dim: #998e84;
 
-            --accent: #80f2c3;
-            --accent-hover: #a2ffda;
+            --accent: #d6a17e;
+            --accent-hover: #e2b18e;
             --accent-text: var(--accent);
-            --accent-fg: #0a211b;
-            --accent-soft: #102a23;
-            --accent-border: #397662;
+            --accent-fg: #291b15;
+            --accent-soft: #33241d;
+            --accent-border: #86573d;
             --accent-drop: rgba(255, 255, 255, .06);
 
-            --success: #10b981;
+            --success: #94a8c5;
             --error: #ef4444;
             --warning: #f59e0b;
             --info: #a3a3a3;
@@ -190,8 +193,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             --danger-text: #f87171;
 
             --track: rgba(255, 255, 255, .13);
-            --thumb-ring: #000000;
-            --toast-bg: #111111;
+            --thumb-ring: #141211;
+            --toast-bg: #211e1c;
 
             --shadow-sm: none;
             --shadow-md: none;
@@ -208,33 +211,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         [data-theme="light"] {
             color-scheme: light;
 
-            --bg-app: #f5f5f5;
-            --bg-panel: #ffffff;
+            --bg-app: #f3eee6;
+            --bg-panel: #fcf9f4;
             --stage: #eeeeee;
-            --surface-1: #fafafa;
-            --surface-2: #f5f5f5;
-            --surface-3: #e8e8e8;
+            --check-light: #f5f5f5;
+            --check-dark: #e8e8e8;
+            --surface-1: #faf7f1;
+            --surface-2: #f3eee6;
+            --surface-3: #eae2d8;
             --surface-input: #ffffff;
 
-            --border: #d4d4d4;
-            --border-strong: #8a8a8a;
+            --border: #d9cfc3;
+            --border-strong: #908479;
 
-            --text: #171717;
-            --text-muted: #525252;
-            --text-dim: #6b6b6b;
+            --text: #28221f;
+            --text-muted: #62554c;
+            --text-dim: #76685d;
 
-            --accent: #006b50;
-            --accent-hover: #00503c;
+            --accent: #914424;
+            --accent-hover: #78351c;
             --accent-text: var(--accent);
-            --accent-soft: #daf7ed;
-            --accent-border: #6ab39e;
+            --accent-soft: #f1dfd1;
+            --accent-border: #c99273;
             --accent-drop: rgba(0, 0, 0, .05);
 
             --danger-soft: rgba(239, 68, 68, .08);
             --danger-border: rgba(239, 68, 68, .25);
             --danger-text: #dc2626;
 
-            --track: #cccccc;
+            --track: #d4c8ba;
             --thumb-ring: #ffffff;
             --toast-bg: #ffffff;
 
@@ -242,7 +247,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             --shadow-md: none;
             --shadow-lg: none;
 
-            --focus: #171717;
+            --focus: #28221f;
             --accent-fg: #ffffff;
         }
 
@@ -930,7 +935,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             background: var(--accent-soft);
         }
         .drag-over .empty-title { color: var(--accent); }
-        .drag-over .cat-eyes { transform: scale(1.15); }
+        .drag-over .galgo-eye { transform: scale(1.15); }
         .drag-over .sample-caption, .drag-over .paste-tip { visibility: hidden; }
         .drop-label { display: none; }
         .drag-over .drop-label { display: block; }
@@ -1190,14 +1195,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             background: transparent;
             cursor: pointer;
         }
-        #pixelCat { width: 100%; height: auto; display: block; }
+        #pixelGalgo { width: 100%; height: auto; display: block; }
         .sample-caption { display: block; text-align: center; padding-block: 4px; }
         .sample-caption span { color: var(--accent); }
         .sample:hover .sample-caption, .sample:focus-visible .sample-caption { color: var(--accent); }
-        .cat-eyes { transform-origin: 46px 30px; }
+        .galgo-eye { transform-origin: 44px 20px; }
         @media (prefers-reduced-motion: no-preference) {
-            .cat-eyes { transition: transform .15s steps(3); }
-            #canvasHost:not(.drag-over) .sample:is(:hover, :focus-visible) .cat-eyes { animation: blink .36s steps(3); }
+            .galgo-eye { transition: transform .15s steps(3); }
+            #canvasHost:not(.drag-over) .sample:is(:hover, :focus-visible) .galgo-eye { animation: blink .36s steps(3); }
             @keyframes blink { 0%, 100% { transform: scaleY(1); } 45%, 55% { transform: scaleY(.1); } }
         }
         @media (max-width: 700px) and (orientation: portrait) {
@@ -1262,7 +1267,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .thumb-grid { display: flex; gap: 6px; overflow: auto; padding: 0; min-width: 0; }
         .thumb-grid:has(.thumb:nth-child(2)) + .upload-name { display: none; }
         .editing #canvasViewport {
-            background: conic-gradient(var(--surface-3) 25%, var(--surface-2) 0 50%, var(--surface-3) 0 75%, var(--surface-2) 0) 0 0 / 20px 20px;
+            background: conic-gradient(var(--check-dark) 25%, var(--check-light) 0 50%, var(--check-dark) 0 75%, var(--check-light) 0) 0 0 / 20px 20px;
         }
         .thumb { height: 44px; flex: none; }
         .thumb button:first-child { padding: 0; border: none; width: 100%; height: 100%; cursor: pointer; }
@@ -1794,59 +1799,73 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     </button>
                     <p class="paste-tip">or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd></p>
                 </div>
-                <button class="sample" id="trySample" aria-label="Edit the cat sample image">
-                    <svg id="pixelCat" xmlns="http://www.w3.org/2000/svg" width="1600" height="1344" viewBox="0 0 100 84" shape-rendering="crispEdges" aria-hidden="true">
+                <button class="sample" id="trySample" aria-label="Edit the galgo (Spanish greyhound sample image)">
+                    <svg id="pixelGalgo" xmlns="http://www.w3.org/2000/svg" width="1600" height="1344" viewBox="0 0 100 84" shape-rendering="crispEdges" aria-hidden="true">
                         <defs>
                             <pattern id="dither" width="2" height="2" patternUnits="userSpaceOnUse">
-                                <path fill="#7349c2" d="M0 0h1v1H0zm1 1h1v1H1Z"/>
+                                <path fill="#465173" d="M0 0h1v1H0zm1 1h1v1H1Z"/>
                             </pattern>
                             <g id="paw">
-                                <path fill="#19172b" d="M0 0h12v8h-1v2H9v1H3v-1H1V8H0Z"/>
-                                <path fill="#faf0dc" d="M2 1h8v1h1v5h-1v2H8v1H4V9H2V7H1V2h1Z"/>
-                                <path fill="#aa91c6" d="M1 5h1v2h1v1h1V5h1v4h2V5h1v3h1V7h1V5h1v2h-1v2H8v1H4V9H2V7H1Z"/>
-                            </g>
-                            <g id="eye">
-                                <path fill="#84f6bd" d="M0 2h1V1h1V0h8v1h1v1h1v7h-1v1h-1v1H2v-1H1V9H0Z"/>
-                                <path fill="#32be9c" d="M0 2h1V1h1V0h8v1h1v1H2v1H1v4H0Z"/>
-                                <path fill="#100f22" d="M3 2h1V1h4v1h1v7H8v1H4V9H3Z"/>
-                                <path fill="#fff9e9" d="M3 2h3v3H3zm4 5h1v1H7Z"/>
+                                <path fill="#462b2d" d="M0 0h12v9h-1v2H9v1H3v-1H1V9H0Z"/>
+                                <path fill="#f9dfb6" d="M2 1h8v1h1v6h-1v2H8v1H4v-1H2V8H1V2h1Z"/>
+                                <path fill="#c07c54" d="M1 6h1v2h1v1h1V6h1v4h2V6h1v3h1V8h1V6h1v2h-1v2H8v1H4v-1H2V8H1Z"/>
+                                <path fill="#fff0cb" d="M2 3h2V2h3v1H5v1H3v2H2Z"/>
                             </g>
                         </defs>
-                        <!-- Curled tail and the back of the folder -->
-                        <path fill="#9982d1" d="M59 44V33h14v-2h5v-3h2v-5h-2v-2h-5v-2h-2v-6h2v-2h8v1h4v2h3v3h2v4h1v9h-2v4h-2v3h-4v3h-5v2h-7v2Z"/>
-                        <path fill="#201c36" d="M60 43v-9h14v-2h5v-3h2v-7h-2v-2h-5v-2h-2v-4h2v-2h7v1h4v2h2v3h2v4h1v7h-2v4h-2v3h-4v3h-5v2h-7v2Z"/>
-                        <path fill="#484164" d="M74 14h7v1h3v2h2v2h-3v-2h-3v-1h-6zm8 11h7v2h-7zm-3 7h2v2h3v2h-3v-2h-2Z"/>
-                        <path fill="#5e3bad" d="M9 31h2v-2h23v2h3v3h41v2h2v40H14v-3h-1V62h-1V52h-1V42H9Z"/>
-                        <path fill="#e2caff" d="M10 31h2v-1h20v3H12v9h-2zm2 11h2v10h-2zm1 10h2v10h-2z"/>
-                        <path fill="#ad89ff" d="M12 32h19v3h44v3H14v4h-2zm2 10h3v10h-3zm1 10h3v10h-3z"/>
-                        <!-- Ears, cheeks and fur -->
-                        <path fill="#b9a3ec" d="M20 44V28h2v-4h2V11h1V6h5v2h4v2h3v2h3v2h10v-1h4v-2h3V9h3V7h4V5h4v4h1v16h2v4h2v15Z"/>
-                        <path fill="#19172b" d="M21 46V29h2v-4h2V12h1V7h4v2h4v2h3v2h3v2h10v-1h4v-2h3v-2h3V8h4V6h3v4h1v16h2v4h2v16Z"/>
-                        <path fill="#3c3659" d="M26 12h1V8h3v2h3v2h3v2h3v2h-3v-1h-3v-2h-4v2h-2v8h-1zm13 4h13v1h-5v2h-2v-2h-6zm14-1h3v-2h3v-2h4V9h3v3h-3v2h-3v2h-7zM23 30h2v-4h2v4h-2v3h-2zm43-6h1v3h2v3h-2v-2h-1z"/>
-                        <path fill="#f798ae" d="M28 13h2v2h3v2h2v1h-3v2h-2v2h-2zm31 4h2v-2h2v-2h2v9h-2v-2h-2v-2h-2Z"/>
-                        <path fill="#51456e" d="M34 21h4v1h-4zm20 0h4v1h-4zM41 16h3v3h-2v-1h-1zm7 0h2v3h-2Z"/>
-                        <g class="cat-eyes">
-                            <use href="#eye" x="29" y="24"/>
-                            <use href="#eye" x="51" y="24"/>
+                        <!-- Folder tab and back -->
+                        <path fill="#445071" d="M13 39h2v-2h22v2h3v3h42v2h2v35H18v-3h-1V66h-1V56h-1V46h-2Z"/>
+                        <path fill="#ccd0da" d="M14 39h2v-1h20v3H16v7h-2zm2 9h2v10h-2zm1 10h2v10h-2Z"/>
+                        <path fill="#7989af" d="M16 40h19v3h44v3H18v2h-2zm2 8h3v10h-3zm1 10h3v10h-3Z"/>
+                        <!-- Far ear, tapered muzzle and arched neck -->
+                        <path fill="#ac5128" d="M45 10V6h5V4h8V3h9v1h4v1h2v1h-5v1h-5v2h-6v3Z"/>
+                        <path fill="#71352a" d="M53 10V7h5V6h9v1h-5v2h-4v2Z"/>
+                        <path fill="#71352a" d="M8 22h6v-1h7v-1h5v-1h4v-2h3v-2h2v-3h2v-2h3V8h4V7h11v1h5v2h3v3h2v5h1v7h2v5h2v4h2v3h3v3h3v3h3v4h2v7H36v-5h3v-5h3v-6h-1v-3h-2v-2h-4v-1h-5v1H19v-1h-5v-1h-3v-2H9v-2H8Z"/>
+                        <path fill="#e4843f" d="M10 23h5v-1h7v-1h5v-1h4v-2h3v-2h2v-3h2v-2h3V9h4V8h10v1h4v2h3v3h2v6h1v6h2v5h2v4h2v3h3v3h3v3h3v4h2v5H38v-3h2v-5h3v-8h-1v-3h-3v-2h-5v-1h-4v1H19v-1h-5v-1h-3v-2h-1Z"/>
+                        <path fill="#f4a450" d="M14 23h8v-1h5v-1h4v-2h4v-3h2v-3h2v-2h3V9h12v1h4v2h-8v1h-5v2h-6v3h-2v6H25v2H14Z"/>
+                        <path fill="#b85024" d="M61 17h3v4h1v5h2v5h2v4h2v3h3v3h3v3h3v4h2v4h-8v-6h-3v-4h-3v-4h-2v-3h-2v-4h-2v-4h-2v-6h-3v-2h4Z"/>
+                        <path fill="#f8d6a2" d="M11 24h5v-1h7v-1h5v-1h4v-2h3v-2h2v4h-2v2h-3v2h-2v2h5v-1h4v1h3v2h3v3h2v3h2v4h1v6h-1v5H38v-1h2v-5h3v-7h-1v-3h-3v-2h-5v-1h-4v1H19v-1h-5v-1h-3Z"/>
+                        <path fill="#fff0c9" d="M13 25h5v-1h6v-1h4v1h-2v2h-6v2h-7zm22 4h4v1h3v2h2v3h2v3h1v4h-1v4h-3v-9h-1v-3h-3v-2h-4Z"/>
+                        <!-- Nose and smile -->
+                        <path fill="#30202a" d="M6 21h2v-1h7v1h1v4h-2v2h-3v1h9v1h9v-1h5v-1h3v1h-2v1h-5v1H18v-1h-6v-1H9v-2H7v-2H6Z"/>
+                        <path fill="#74616a" d="M8 21h5v1H9v1H8Z"/>
+                        <path fill="#a65b38" d="M21 25h1v1h-1zm3 1h1v1h-1zm3-2h1v1h-1Z"/>
+                        <!-- Eye and swept-back rose ear -->
+                        <path fill="#8e3e28" d="M39 16v-1h2v-1h5v1h2v1h-3v-1h-3v1Z"/>
+                        <path fill="#fac276" d="M39 21h3v2h5v-1h2v2h-2v1h-6v-1h-2Z"/>
+                        <g class="galgo-eye">
+                            <path fill="#38202a" d="M38 20h1v-2h2v-1h6v1h3v1h-2v3h-2v1h-5v-1h-2v-1h-1Z"/>
+                            <path fill="#9b5030" d="M45 19h2v2h-1v1h-2v-1h1Z"/>
+                            <path fill="#ffefd2" d="M41 18h2v2h-2Z"/>
                         </g>
-                        <path fill="#f999ad" d="M44 34h4v1h-1v1h-2v-1h-1zm-16 2h4v1h-4zm32 0h4v1h-4Z"/>
-                        <path fill="#fff1d8" d="M45 36h2v2h3v-1h1v2h-4v-1h-2v1h-4v-2h1v1h3Z"/>
-                        <path fill="#978ab9" d="M15 33h5v1h5v1H15zm1 5h6v-1h4v1h-4v1h-6zm51-4h5v-1h5v1h-5v1h-5zm0 3h4v1h6v1h-6v-1h-4Z"/>
-                        <!-- Folder front, folded edge and pixel label -->
-                        <path fill="#493083" d="M15 73h1v-6h1v-6h1v-6h1v-6h1v-6h2v-2h66v2h1v5h-1v6h-1v6h-1v6h-1v6h-1v3h-2v2H16v-1h-1Z"/>
-                        <path fill="#c0a1ff" d="M16 73h1v-6h1v-6h1v-6h1v-6h1v-5h2v-2h64v1h1v4h-1v6h-1v6h-1v6h-1v6h-1v3h-2v1H16Z"/>
-                        <path fill="#f0dcff" d="M22 42h65v2H22v6h-1v6h-1v6h-1v6h-1v5h-2v-6h1v-6h1v-6h1v-6h1v-5h2Z"/>
-                        <path fill="#9b76e9" d="M17 72h60v-1h4v-4h1v-5h1v-6h1v-5h1v-5h2v7h-1v6h-1v6h-1v6h-1v3h-2v1H17Z"/>
-                        <path fill="url(#dither)" d="M18 71h60v-2h3v-4h2v7h-2v2H18Z"/>
-                        <path fill="#f4e4ff" d="M24 47h1v-1h7v1h-7v3h-1zm-1 5h1v3h-1z"/>
-                        <path fill="#8058ce" d="M32 45h14v6h-2v2h-9v-2h-3zm24 0h14v6h-2v2h-9v-2h-3z"/>
-                        <use href="#paw" x="32" y="40"/>
-                        <use href="#paw" x="56" y="40"/>
-                        <path fill="#523493" d="M43 56h3v-1h4v2h2v-2h5v1h2v6h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v-2h-2Z"/>
-                        <path fill="#ff96b3" d="M44 57h2v-1h3v2h4v-2h4v1h1v4h-2v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2h-2Z"/>
-                        <path fill="#fff3da" d="M45 58h3v1h-2v2h-1Z"/>
+                        <path fill="#733429" d="M53 14v-2h4v-1h9v1h5v2h4v2h4v2h3v2h3v2h-9v1h-7v2h-5v1h-5v-2h-3v-4h-2v-3h-1Z"/>
+                        <path fill="#b85729" d="M54 14h3v-2h9v1h5v2h4v2h4v2h3v2h-7v1h-7v2h-6v1h-3v-2h-2v-4h-2v-2h-1Z"/>
+                        <path fill="#ec8b3e" d="M54 14h4v-2h8v1h4v2h4v2h4v2h3v1h-7v-1h-5v-1h-5v-1h-6v1h-3v-1h-1Z"/>
+                        <path fill="#f9ac58" d="M56 14h3v-1h7v1h3v1H56Z"/>
+                        <path fill="#80392b" d="M58 19h2v-1h5v1h5v1h4v1h-6v1h-6v1h-2v-2h-2Z"/>
+                        <!-- Wide sighthound collar with a brass tag -->
+                        <path fill="#342d43" d="M40 36h10v-1h6v-1h4v-2h4v-2h3v-2h2v4h2v4h-2v2h-4v2h-5v1h-5v1h-7v1h-7Z"/>
+                        <path fill="#61749a" d="M42 37h9v-1h6v-1h4v-2h4v-2h3v2h2v2h-2v2h-4v2h-5v1h-5v1H42Z"/>
+                        <path fill="#afbbcf" d="M42 37h9v-1h6v-1h4v-2h4v-2h3v1h-2v2h-4v2h-4v1h-6v1H42Z"/>
+                        <path fill="#704029" d="M49 39h2v2h2v1h1v3h-7v-3h2Z"/>
+                        <path fill="#e6a54f" d="M50 40h1v2h2v3h-5v-3h2Z"/>
+                        <path fill="#ffe299" d="M49 42h2v1h-1v1h-1Z"/>
+                        <!-- Folder front and paws -->
+                        <g transform="translate(1 4)">
+                            <path fill="#343c58" d="M15 73h1v-6h1v-6h1v-6h1v-6h1v-6h2v-2h66v2h1v5h-1v6h-1v6h-1v6h-1v6h-1v3h-2v2H16v-1h-1Z"/>
+                            <path fill="#8b9fc2" d="M16 73h1v-6h1v-6h1v-6h1v-6h1v-5h2v-2h64v1h1v4h-1v6h-1v6h-1v6h-1v6h-1v3h-2v1H16Z"/>
+                            <path fill="#d2d9e4" d="M22 42h65v2H22v6h-1v6h-1v6h-1v6h-1v5h-2v-6h1v-6h1v-6h1v-6h1v-5h2Z"/>
+                            <path fill="#657ca3" d="M17 72h60v-1h4v-4h1v-5h1v-6h1v-5h1v-5h2v7h-1v6h-1v6h-1v6h-1v3h-2v1H17Z"/>
+                            <path fill="url(#dither)" d="M18 71h60v-2h3v-4h2v7h-2v2H18Z"/>
+                            <path fill="#ecedf0" d="M24 47h1v-1h7v1h-7v3h-1zm-1 5h1v3h-1z"/>
+                            <path fill="#536688" d="M33 45h14v6h-2v2h-9v-2h-3zm25 0h14v6h-2v2h-9v-2h-3z"/>
+                            <use href="#paw" x="33" y="40"/>
+                            <use href="#paw" x="58" y="40"/>
+                            <path fill="#674044" d="M43 56h3v-1h4v2h2v-2h5v1h2v6h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v-2h-2Z"/>
+                            <path fill="#ee9474" d="M44 57h2v-1h3v2h4v-2h4v1h1v4h-2v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2h-2Z"/>
+                            <path fill="#ffe3b4" d="M45 58h3v1h-2v2h-1Z"/>
+                        </g>
                     </svg>
-                    <span class="sample-caption">Edit the cat <span aria-hidden="true">↗</span></span>
+                    <span class="sample-caption">Edit the galgo <span aria-hidden="true">↗</span></span>
                 </button>
             </div>
         </div>
@@ -2127,7 +2146,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             themeToggle.title = label;
             themeToggle.setAttribute('aria-label', label);
             const meta = queryEl('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#f5f5f5');
+            if (meta) meta.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg-app').trim());
         }
 
         function readPreference(key) {
@@ -2287,7 +2306,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             document.addEventListener('click', async event => {
                 if (event.target.closest('[data-open]')) imageUpload.click();
                 if (!event.target.closest('#trySample')) return;
-                const svg = new XMLSerializer().serializeToString(getEl('pixelCat'));
+                const svg = new XMLSerializer().serializeToString(getEl('pixelGalgo'));
                 try {
                     const sample = await imageFromSource('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
                     const canvas = document.createElement('canvas');
@@ -2295,7 +2314,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     canvas.height = sample.height;
                     canvas.getContext('2d').drawImage(sample, 0, 0);
                     const blob = await encodeCanvas(canvas, 'image/png');
-                    await handleFiles([new File([blob], 'Pixel.png', { type: blob.type })]);
+                    await handleFiles([new File([blob], 'Galgo.png', { type: blob.type })]);
                 } catch {
                     showNotification('Could not open the sample image.', 'error');
                 }
