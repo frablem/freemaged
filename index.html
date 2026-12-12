@@ -902,14 +902,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 24px;
+            padding: 24px 6vw;
             text-align: center;
             color: var(--text-muted);
-            background-color: var(--bg-app);
-            pointer-events: none;
+            overflow: auto;
         }
 
-        .empty-state { display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .empty-sub { font-size: 13px; color: var(--text-muted); }
         .loading-state { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 
@@ -925,7 +923,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             background-color: var(--accent-drop);
             pointer-events: none;
         }
-        #canvasHost.drag-over #dropOverlay { display: flex; }
+        .editing #canvasHost.drag-over #dropOverlay { display: flex; }
+        body:not(.editing) #canvasHost.drag-over {
+            outline: 4px dashed var(--accent);
+            outline-offset: -10px;
+            background: var(--accent-soft);
+        }
+        .drag-over .empty-title { color: var(--accent); }
+        .drag-over .cat-eyes { transform: scale(1.15); }
+        .drag-over .sample-caption, .drag-over .paste-tip { visibility: hidden; }
+        .drop-label { display: none; }
+        .drag-over .drop-label { display: block; }
+        .drag-over .choose .open-label { display: none; }
         .drop-inner {
             display: flex;
             flex-direction: column;
@@ -1147,36 +1156,73 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             padding: 84px 24px 78px;
         }
         .canvas-container { background: transparent; border: none; }
-        #canvasMessage { background: transparent; pointer-events: auto; overflow-y: auto; }
-        .empty-state { margin: auto; gap: 0; }
-        .prints {
-            width: 180px;
-            height: 124px;
+        body:not(.editing) #canvasHost { background: var(--bg-app); padding: 0; }
+        .empty-state {
+            display: grid;
+            grid-template-columns: 46fr 54fr;
+            gap: 4%;
+            align-items: center;
+            flex: none;
+            margin: auto;
+            width: min(100%, 1040px, 131dvh);
+            text-align: left;
+        }
+        .empty-title { color: var(--text); }
+        .empty-title svg { display: block; width: 100%; }
+        .choose {
+            margin-top: clamp(20px, 4vw, 46px);
+            height: 54px;
+            width: min(100%, 264px);
+            font-size: 16px;
+            gap: 12px;
+            box-shadow: 4px 4px 0 var(--accent-border);
+        }
+        .choose:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+        .paste-tip, .sample-caption { font: 13px/1.5 ui-monospace, monospace; }
+        .paste-tip { margin-top: 22px; }
+        kbd { border: 1px solid var(--border-strong); padding: 2px 5px; background: var(--surface-2); }
+        .sample {
             position: relative;
-            margin: 16px 0 37px;
-            isolation: isolate;
-        }
-        #landscape, .prints::before, .prints::after {
-            position: absolute;
-            inset: 0;
+            color: var(--text-muted);
+            border: 0;
             width: 100%;
-            height: 100%;
-            border: 5px solid #fff8ed;
-            box-shadow: 0 5px 15px #08052842;
-            background: #b59afe;
-            transform: rotate(-3deg);
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
         }
-        .prints::before, .prints::after { content: ""; transform: rotate(-14deg); z-index: -1; }
-        .prints::after { background: #65dcb5; transform: rotate(10deg); z-index: -2; }
-        .sparkles { position: absolute; left: -60px; top: -18px; width: 300px; color: var(--accent); }
-        .empty-title { font-size: clamp(32px, 4vw, 46px); letter-spacing: -.045em; line-height: 1.18; color: var(--text); }
-        .empty-sub { font-size: 15px; margin-top: 10px; }
-        .choose { margin: 28px 0 14px; height: 50px; width: 238px; font-size: 16px; gap: 10px; }
-        .choose .icon { width: 19px; height: 19px; }
-        .paste-tip, .sample { font-size: 13px; }
-        kbd { border: 1px solid var(--border); padding: 2px 5px; background: var(--surface-2); }
-        .sample { margin-top: 22px; color: var(--accent-text); border: 0; background: transparent; cursor: pointer; padding: 10px; }
-        .sample:hover { text-decoration: underline; }
+        #pixelCat { width: 100%; height: auto; display: block; }
+        .sample-caption { display: block; text-align: center; padding-block: 4px; }
+        .sample-caption span { color: var(--accent); }
+        .sample:hover .sample-caption, .sample:focus-visible .sample-caption { color: var(--accent); }
+        .cat-eyes { transform-origin: 46px 30px; }
+        @media (prefers-reduced-motion: no-preference) {
+            .cat-eyes { transition: transform .15s steps(3); }
+            #canvasHost:not(.drag-over) .sample:is(:hover, :focus-visible) .cat-eyes { animation: blink .36s steps(3); }
+            @keyframes blink { 0%, 100% { transform: scaleY(1); } 45%, 55% { transform: scaleY(.1); } }
+        }
+        @media (max-width: 700px) and (orientation: portrait) {
+            #canvasMessage { padding: 12px 22px; }
+            .empty-state {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                width: min(100%, 380px, 42dvh);
+                text-align: center;
+            }
+            .sample { grid-row: 1; width: 92%; justify-self: center; }
+            .empty-title { width: 84%; margin: auto; }
+            .choose { width: 84%; }
+            .paste-tip { display: none; }
+        }
+        @media (max-height: 690px) and (orientation: portrait) {
+            .empty-state { width: min(100%, 36dvh); gap: 18px; }
+            .choose { width: 100%; height: 46px; margin-top: 18px; }
+        }
+        @media (max-height: 530px) and (orientation: landscape) {
+            #canvasMessage { padding: 8px 20px; }
+            .empty-state { width: min(100%, 112dvh); }
+            .paste-tip { display: none; }
+            .choose { margin-top: 17px; height: 44px; font-size: 14px; gap: 6px; padding: 3px; }
+        }
         .tab-grid {
             display: grid;
             gap: 1px;
@@ -1246,9 +1292,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             .brand-icon { width: 20px; }
             .editing .logo :is(.wordmark, .version) { display: none; }
             .add-files { width: auto; padding-inline: 8px; }
-            .empty-sub { max-width: 270px; }
-            .paste-tip { display: none; }
-            .sample { margin-top: 0; }
             #canvasHost { padding: 70px 10px 62px; }
             #controlPanel.open + #canvasHost:not(:fullscreen) { padding: 10px; }
             #controlPanel.open + #canvasHost:not(:fullscreen) :is(#imageSelectorContainer, #canvas-controls) { display: none; }
@@ -1285,8 +1328,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             .privacy { position: absolute; top: 74px; left: 50%; transform: translateX(-50%); white-space: nowrap; z-index: 1; }
         }
         @media (max-height: 620px) {
-            .privacy, .prints, .paste-tip { display: none; }
-            .sample, .choose { margin-top: 10px; margin-bottom: 0; }
+            .privacy { display: none; }
             .tab-grid { overflow-y: auto; }
             .editing #canvasHost { padding-top: 62px; padding-bottom: 54px; }
         }
@@ -1729,53 +1771,83 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         <div id="canvasMessage">
             <div class="empty-state">
-                <div class="prints" aria-hidden="true">
-                    <svg id="landscape" xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 360 240">
-                        <defs>
-                            <linearGradient id="sky" x2="0" y2="1">
-                                <stop stop-color="#6454ad"/><stop offset=".38" stop-color="#dd82ac"/>
-                                <stop offset=".74" stop-color="#ff916c"/><stop offset="1" stop-color="#ffd77b"/>
-                            </linearGradient>
-                            <linearGradient id="lake" x2="0" y2="1">
-                                <stop stop-color="#fba083"/><stop offset=".45" stop-color="#ac70a8"/><stop offset="1" stop-color="#5b51a2"/>
-                            </linearGradient>
-                            <path id="pine" d="M0 0l-3 15 1-1-4 10 2-1-5 11 4-2-7 13 10-2v8h4v-8l10 2-7-13 4 2-5-11 2 1-4-10 1 1Z"/>
-                        </defs>
-                        <path fill="url(#sky)" d="M0 0h360v150H0z"/>
-                        <circle cx="223" cy="98" r="47" fill="#fff1b3"/>
-                        <path fill="#ffd4b0" d="M0 59h105l-13-3H65l-10-4H0zM100 68h58l-17-2h-31zM270 37h90V26h-35l-9 6h-28zM230 83h76l-32-4h-23z"/>
-                        <path fill="#ba5880" d="M0 127l65-38 16 9 51-34 44 40 22-9 16 14 28 9 69-48 49 21v68H0Z"/>
-                        <path fill="#ffb28e" d="M88 94l44-30 44 40-28-19 3 9-18-15-9 9 3-10zM269 99l42-29 18 8-15 2-11 11 1-8Z"/>
-                        <path fill="#69488a" d="M0 63l33 17 7-3 61 43 29-11 38 16 17-4 35 13 60-29 18 3 62-43v88H0Z"/>
-                        <path fill="#382f69" d="M0 85l82 44 34 2 58 15 82-14 42-15 62-23v64H0Z"/>
-                        <path fill="url(#lake)" d="M0 146h360v94H0z"/>
-                        <path fill="#ffcd92" d="M189 148h65l-27 2 17 2-46 2 20-3zm12 10h40v2h-40zm13 7h42l-48 3zm-23 9h40l-17 3zm24 10h27l-35 3zm-18 12h42l-33 2z"/>
-                        <path fill="#413670" d="M0 150l139 13-54 1 27 7H0zm360 3-91 9 91 6zM26 188h143l-48 4zm199 23h99v5z"/>
-                        <g fill="#22204e">
-                            <path d="M0 99l55 29 23 21 39 7-117 3zm360 10-26 17-42 16-43 7 111 2Z"/>
-                            <use href="#pine" transform="translate(58 102) scale(.8)"/><use href="#pine" transform="translate(78 118) scale(.65)"/>
-                            <use href="#pine" transform="translate(317 110) scale(.6)"/><use href="#pine" transform="translate(335 86)"/>
-                        </g>
-                        <g fill="#111332">
-                            <path d="M0 142l58 23 19 18 52 17 32 27 47 13H0zm360 33-40 13-13 16-47 7-42 29h142Z"/>
-                            <use href="#pine" transform="translate(18 34) scale(3.2)"/><use href="#pine" transform="translate(53 78) scale(2.4)"/>
-                            <use href="#pine" transform="translate(89 134) scale(1.4)"/><use href="#pine" transform="translate(118 167)"/>
-                            <use href="#pine" transform="translate(282 169)"/><use href="#pine" transform="translate(311 125) scale(1.7)"/>
-                            <use href="#pine" transform="translate(349 61) scale(3)"/>
-                        </g>
-                        <path fill="none" stroke="#3b2559" stroke-width="2" d="M140 38q7 0 10 5 2-6 9-7m-44-10q5 0 7 4 1-4 6-5m42 3q5 0 6 3 2-4 6-4"/>
-                    </svg>
-                    <svg class="sparkles" viewBox="0 0 300 160">
-                        <path fill="currentColor" d="M35 22q1 15 14 16-13 1-14 16-1-15-14-16 13-1 14-16m-16 36 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm249 40q1 17 16 18-15 1-16 18-1-17-16-18 15-1 16-18m13-17 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
-                    </svg>
+                <div class="open-tools">
+                    <h2 class="empty-title" aria-label="Drop images">
+                        <svg viewBox="0 0 62 29" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+                            <!-- DROP -->
+                            <path d="M0 0h9v1h2v2h1v8h-1v2H9v1H0zm4 3v8h3v-1h1V4H7V3Z"/>
+                            <path d="M13 0h10v1h1v1h1v6h-2v2h1v2h1v2h-5v-3h-1V9h-2v5h-4zm4 3v3h4V3Z"/>
+                            <path d="M28 0h8v1h1v1h1v10h-1v1h-1v1h-8v-1h-1v-1h-1V2h1V1h1zm2 3v8h4V3Z"/>
+                            <path d="M39 0h10v1h1v1h1v6h-1v1h-1v1h-6v4h-4zm4 3v4h4V3Z"/>
+                            <path fill="var(--accent)" d="M56 1h3v7h1V7h2v3h-1v1h-1v1h-1v1h-3v-1h-1v-1h-1v-1h-1V7h2v1h1Z"/>
+                            <!-- IMAGES -->
+                            <path d="M0 15h4v14H0zm5 0h5v2h1v2h1v-2h1v-2h5v14h-4v-8h-1v2h-1v2h-1v-2h-1v-2H9v8H5Z"/>
+                            <path d="M21 15h7v1h1v2h1v11h-4v-3h-3v3h-4V18h1v-2h1zm2 4v4h3v-4Z"/>
+                            <path d="M33 15h8v1h1v1h1v3h-4v-2h-4v8h4v-2h-2v-3h6v8H33v-1h-1v-1h-1V17h1v-1h1Z"/>
+                            <path d="M44 15h8v3h-4v2h4v3h-4v3h4v3h-8Z"/>
+                            <path d="M54 15h8v3h-5v2h4v1h1v7h-1v1h-8v-3h5v-3h-4v-1h-1v-6h1Z"/>
+                        </svg>
+                    </h2>
+                    <button class="btn btn-primary choose" data-open>
+                        <svg width="22" height="20" viewBox="0 0 22 20" fill="currentColor" aria-hidden="true"><path d="M0 2h8v2h2v2h12v12H0zm2 6v8h18V8Z"/></svg>
+                        <span class="open-label">Choose images</span><span class="drop-label">Release to edit</span>
+                    </button>
+                    <p class="paste-tip">or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd></p>
                 </div>
-                <h2 class="empty-title">Drop images here</h2>
-                <p class="empty-sub">Resize, crop, annotate and compress in your browser.</p>
-                <button class="btn btn-primary choose" data-open>
-                    <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Choose images
+                <button class="sample" id="trySample" aria-label="Edit the cat sample image">
+                    <svg id="pixelCat" xmlns="http://www.w3.org/2000/svg" width="1600" height="1344" viewBox="0 0 100 84" shape-rendering="crispEdges" aria-hidden="true">
+                        <defs>
+                            <pattern id="dither" width="2" height="2" patternUnits="userSpaceOnUse">
+                                <path fill="#7349c2" d="M0 0h1v1H0zm1 1h1v1H1Z"/>
+                            </pattern>
+                            <g id="paw">
+                                <path fill="#19172b" d="M0 0h12v8h-1v2H9v1H3v-1H1V8H0Z"/>
+                                <path fill="#faf0dc" d="M2 1h8v1h1v5h-1v2H8v1H4V9H2V7H1V2h1Z"/>
+                                <path fill="#aa91c6" d="M1 5h1v2h1v1h1V5h1v4h2V5h1v3h1V7h1V5h1v2h-1v2H8v1H4V9H2V7H1Z"/>
+                            </g>
+                            <g id="eye">
+                                <path fill="#84f6bd" d="M0 2h1V1h1V0h8v1h1v1h1v7h-1v1h-1v1H2v-1H1V9H0Z"/>
+                                <path fill="#32be9c" d="M0 2h1V1h1V0h8v1h1v1H2v1H1v4H0Z"/>
+                                <path fill="#100f22" d="M3 2h1V1h4v1h1v7H8v1H4V9H3Z"/>
+                                <path fill="#fff9e9" d="M3 2h3v3H3zm4 5h1v1H7Z"/>
+                            </g>
+                        </defs>
+                        <!-- Curled tail and the back of the folder -->
+                        <path fill="#9982d1" d="M59 44V33h14v-2h5v-3h2v-5h-2v-2h-5v-2h-2v-6h2v-2h8v1h4v2h3v3h2v4h1v9h-2v4h-2v3h-4v3h-5v2h-7v2Z"/>
+                        <path fill="#201c36" d="M60 43v-9h14v-2h5v-3h2v-7h-2v-2h-5v-2h-2v-4h2v-2h7v1h4v2h2v3h2v4h1v7h-2v4h-2v3h-4v3h-5v2h-7v2Z"/>
+                        <path fill="#484164" d="M74 14h7v1h3v2h2v2h-3v-2h-3v-1h-6zm8 11h7v2h-7zm-3 7h2v2h3v2h-3v-2h-2Z"/>
+                        <path fill="#5e3bad" d="M9 31h2v-2h23v2h3v3h41v2h2v40H14v-3h-1V62h-1V52h-1V42H9Z"/>
+                        <path fill="#e2caff" d="M10 31h2v-1h20v3H12v9h-2zm2 11h2v10h-2zm1 10h2v10h-2z"/>
+                        <path fill="#ad89ff" d="M12 32h19v3h44v3H14v4h-2zm2 10h3v10h-3zm1 10h3v10h-3z"/>
+                        <!-- Ears, cheeks and fur -->
+                        <path fill="#b9a3ec" d="M20 44V28h2v-4h2V11h1V6h5v2h4v2h3v2h3v2h10v-1h4v-2h3V9h3V7h4V5h4v4h1v16h2v4h2v15Z"/>
+                        <path fill="#19172b" d="M21 46V29h2v-4h2V12h1V7h4v2h4v2h3v2h3v2h10v-1h4v-2h3v-2h3V8h4V6h3v4h1v16h2v4h2v16Z"/>
+                        <path fill="#3c3659" d="M26 12h1V8h3v2h3v2h3v2h3v2h-3v-1h-3v-2h-4v2h-2v8h-1zm13 4h13v1h-5v2h-2v-2h-6zm14-1h3v-2h3v-2h4V9h3v3h-3v2h-3v2h-7zM23 30h2v-4h2v4h-2v3h-2zm43-6h1v3h2v3h-2v-2h-1z"/>
+                        <path fill="#f798ae" d="M28 13h2v2h3v2h2v1h-3v2h-2v2h-2zm31 4h2v-2h2v-2h2v9h-2v-2h-2v-2h-2Z"/>
+                        <path fill="#51456e" d="M34 21h4v1h-4zm20 0h4v1h-4zM41 16h3v3h-2v-1h-1zm7 0h2v3h-2Z"/>
+                        <g class="cat-eyes">
+                            <use href="#eye" x="29" y="24"/>
+                            <use href="#eye" x="51" y="24"/>
+                        </g>
+                        <path fill="#f999ad" d="M44 34h4v1h-1v1h-2v-1h-1zm-16 2h4v1h-4zm32 0h4v1h-4Z"/>
+                        <path fill="#fff1d8" d="M45 36h2v2h3v-1h1v2h-4v-1h-2v1h-4v-2h1v1h3Z"/>
+                        <path fill="#978ab9" d="M15 33h5v1h5v1H15zm1 5h6v-1h4v1h-4v1h-6zm51-4h5v-1h5v1h-5v1h-5zm0 3h4v1h6v1h-6v-1h-4Z"/>
+                        <!-- Folder front, folded edge and pixel label -->
+                        <path fill="#493083" d="M15 73h1v-6h1v-6h1v-6h1v-6h1v-6h2v-2h66v2h1v5h-1v6h-1v6h-1v6h-1v6h-1v3h-2v2H16v-1h-1Z"/>
+                        <path fill="#c0a1ff" d="M16 73h1v-6h1v-6h1v-6h1v-6h1v-5h2v-2h64v1h1v4h-1v6h-1v6h-1v6h-1v6h-1v3h-2v1H16Z"/>
+                        <path fill="#f0dcff" d="M22 42h65v2H22v6h-1v6h-1v6h-1v6h-1v5h-2v-6h1v-6h1v-6h1v-6h1v-5h2Z"/>
+                        <path fill="#9b76e9" d="M17 72h60v-1h4v-4h1v-5h1v-6h1v-5h1v-5h2v7h-1v6h-1v6h-1v6h-1v3h-2v1H17Z"/>
+                        <path fill="url(#dither)" d="M18 71h60v-2h3v-4h2v7h-2v2H18Z"/>
+                        <path fill="#f4e4ff" d="M24 47h1v-1h7v1h-7v3h-1zm-1 5h1v3h-1z"/>
+                        <path fill="#8058ce" d="M32 45h14v6h-2v2h-9v-2h-3zm24 0h14v6h-2v2h-9v-2h-3z"/>
+                        <use href="#paw" x="32" y="40"/>
+                        <use href="#paw" x="56" y="40"/>
+                        <path fill="#523493" d="M43 56h3v-1h4v2h2v-2h5v1h2v6h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v-2h-2Z"/>
+                        <path fill="#ff96b3" d="M44 57h2v-1h3v2h4v-2h4v1h1v4h-2v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2h-2Z"/>
+                        <path fill="#fff3da" d="M45 58h3v1h-2v2h-1Z"/>
+                    </svg>
+                    <span class="sample-caption">Edit the cat <span aria-hidden="true">↗</span></span>
                 </button>
-                <p class="paste-tip">or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd></p>
-                <button class="sample" id="trySample">Try a sample image →</button>
             </div>
         </div>
 
@@ -2215,7 +2287,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             document.addEventListener('click', async event => {
                 if (event.target.closest('[data-open]')) imageUpload.click();
                 if (!event.target.closest('#trySample')) return;
-                const svg = new XMLSerializer().serializeToString(getEl('landscape'));
+                const svg = new XMLSerializer().serializeToString(getEl('pixelCat'));
                 try {
                     const sample = await imageFromSource('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
                     const canvas = document.createElement('canvas');
@@ -2223,7 +2295,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     canvas.height = sample.height;
                     canvas.getContext('2d').drawImage(sample, 0, 0);
                     const blob = await encodeCanvas(canvas, 'image/png');
-                    await handleFiles([new File([blob], 'Dusk.png', { type: blob.type })]);
+                    await handleFiles([new File([blob], 'Pixel.png', { type: blob.type })]);
                 } catch {
                     showNotification('Could not open the sample image.', 'error');
                 }
