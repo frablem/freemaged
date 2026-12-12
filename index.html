@@ -393,7 +393,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             margin-bottom: 8px;
         }
 
-        .hint { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
 
         .stack > * + * { margin-top: 14px; }
         .stack-sm > * + * { margin-top: 8px; }
@@ -744,7 +743,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .preset-card:disabled { opacity: .45; cursor: not-allowed; }
         .preset-body { display: block; min-width: 0; padding: 11px 12px; }
         .preset-title { display: block; font-size: 13px; font-weight: 600; color: var(--text); }
-        .preset-desc { display: block; font-size: 11.5px; line-height: 1.45; color: var(--text-muted); margin-top: 3px; }
+        .preset-specs { display: block; font-size: 11.5px; line-height: 1.45; color: var(--text-muted); margin-top: 3px; }
         .preset-action {
             flex: none;
             min-width: 82px;
@@ -935,7 +934,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             background: var(--accent-soft);
         }
         .drag-over .empty-title { color: var(--accent); }
-        .drag-over .galgo-eye { transform: scale(1.15); }
         .drag-over .sample-caption, .drag-over .paste-tip { visibility: hidden; }
         .drop-label { display: none; }
         .drag-over .drop-label { display: block; }
@@ -989,7 +987,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         /* ---------------- export preview ---------------- */
         .output-result:empty { display: none; }
-        .output-result { padding: 10px; border: 1px solid var(--border); border-radius: var(--r); white-space: pre-line; overflow-wrap: anywhere; }
+        .output-result { font-size: 12px; color: var(--text-muted); padding: 10px; border: 1px solid var(--border); border-radius: var(--r); white-space: pre-line; overflow-wrap: anywhere; }
         .confirm-dialog.preview-dialog { width: min(960px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
         #previewSummary { white-space: pre-line; overflow-wrap: anywhere; }
         .preview-stage { margin-top: 14px; height: min(55vh, 540px); overflow: auto; background: var(--stage); border: 1px solid var(--border); border-radius: var(--r); }
@@ -1100,7 +1098,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             border-color: var(--accent-border);
             color: var(--accent-text);
         }
-        #textOptions .hint { margin-top: 2px; }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
@@ -1199,12 +1196,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .sample-caption { display: block; text-align: center; padding-block: 4px; }
         .sample-caption span { color: var(--accent); }
         .sample:hover .sample-caption, .sample:focus-visible .sample-caption { color: var(--accent); }
-        .galgo-eye { transform-origin: 44px 20px; }
-        @media (prefers-reduced-motion: no-preference) {
-            .galgo-eye { transition: transform .15s steps(3); }
-            #canvasHost:not(.drag-over) .sample:is(:hover, :focus-visible) .galgo-eye { animation: blink .36s steps(3); }
-            @keyframes blink { 0%, 100% { transform: scaleY(1); } 45%, 55% { transform: scaleY(.1); } }
-        }
         @media (max-width: 700px) and (orientation: portrait) {
             #canvasMessage { padding: 12px 22px; }
             .empty-state {
@@ -1453,7 +1444,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
             <div class="check-row scope-row">
                 <input id="resizeAll" type="checkbox" disabled>
-                <label for="resizeAll">Resize every loaded image by this percentage</label>
+                <label for="resizeAll">Apply percentage to all</label>
             </div>
             <button id="applyResize" class="btn btn-primary" disabled title="Apply current resize settings">Apply resize</button>
         </div>
@@ -1528,7 +1519,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <div class="stack-sm">
                 <div class="check-row scope-row">
                     <input id="adjustAll" type="checkbox" disabled>
-                    <label for="adjustAll">Apply transforms and adjustments to every image</label>
+                    <label for="adjustAll">Apply to all images</label>
                 </div>
                 <button id="applyAdjustments" class="btn btn-primary" disabled title="Apply current filter adjustments">Apply Adjustments</button>
                 <button id="resetAdjustments" class="btn" disabled title="Reset all filter adjustments">Reset Adjustments</button>
@@ -1547,8 +1538,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     <button id="textTool" class="btn tool-button" disabled title="Add text or a watermark"><svg class="icon" aria-hidden="true"><use href="#i-type"></use></svg>Text</button>
                 </div>
                 <button id="redactTool" class="btn tool-button" style="margin-top:8px">Redact with solid black</button>
-                <p id="redactHelp" class="hint hidden">Drag over sensitive details, then apply the drawing before exporting. The original stays in this session.</p>
-                <p class="hint" style="margin-top:8px">Hold Shift for straight angles, squares, and circles.</p>
             </div>
             <div id="strokeOptions" class="grid-2">
                 <div>
@@ -1591,7 +1580,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     </div>
                 </div>
                 <button id="placeText" class="btn">Place Text</button>
-                <p class="hint">Choose a corner, or leave custom selected and tap the image.</p>
             </div>
             <div class="stack-sm">
                 <button id="applyDraw" class="btn btn-primary" disabled title="Apply drawing to image">Apply Drawing</button>
@@ -1602,34 +1590,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div id="tab-optimize" class="tab-content stack">
             <div class="stack-sm">
                 <label for="quickPreset" class="field-label">Quick preset</label>
-                <div class="select-wrap"><select id="quickPreset" aria-describedby="quickPresetHint"></select></div>
+                <div class="select-wrap"><select id="quickPreset"></select></div>
                 <div class="inline-actions">
-                    <button id="quickDownload" class="btn btn-primary" disabled>Download preset</button>
+                    <button id="quickDownload" class="btn btn-primary" disabled>Download</button>
                     <button id="quickPreview" class="btn" disabled>Preview</button>
                 </div>
                 <button id="favoritePreset" class="btn btn-soft">Set as favorite</button>
-                <p id="quickPresetHint" class="hint">Opens with your favorite, or the last preset you used.</p>
             </div>
             <div class="check-row scope-row">
                 <input id="optimizeAll" type="checkbox" disabled>
-                <label for="optimizeAll">Download presets for every loaded image</label>
+                <label for="optimizeAll">All images</label>
             </div>
             <div>
                 <h4 class="group-title">Website sections</h4>
-                <p class="hint" style="margin-bottom:10px">Section and hero images usually ship in two sizes: one for desktop, a smaller one served at mobile breakpoints.</p>
                 <div class="stack-sm">
                     <div class="preset-list">
                         <button id="optimizeDesktop" class="preset-card" disabled title="Download the desktop file">
                             <span class="preset-body">
                                 <span class="preset-title">Desktop</span>
-                                <span class="preset-desc">Fits 1920 × 1920 px, WEBP. The file you serve above the mobile breakpoint.</span>
+                                <span class="preset-specs">Max 1920×1920 · WebP</span>
                             </span>
                             <span class="preset-action"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"></use></svg><span>Download</span></span>
                         </button>
                         <button id="optimizeMobile" class="preset-card" disabled title="Download the mobile file">
                             <span class="preset-body">
                                 <span class="preset-title">Mobile</span>
-                                <span class="preset-desc">Fits 1080 × 1920 px, WEBP. Sharp on high-DPR phones and tall enough for portrait heroes.</span>
+                                <span class="preset-specs">Max 1080×1920 · WebP</span>
                             </span>
                             <span class="preset-action"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"></use></svg><span>Download</span></span>
                         </button>
@@ -1645,14 +1631,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     <button id="optimizeShopify" class="preset-card" disabled title="Download the Shopify product file">
                         <span class="preset-body">
                             <span class="preset-title">Shopify product</span>
-                            <span class="preset-desc">Fits 2000 × 2000 px, JPG. For product image uploads.</span>
+                            <span class="preset-specs">Max 2000×2000 · JPG</span>
                         </span>
                         <span class="preset-action"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"></use></svg><span>Download</span></span>
                     </button>
                     <button id="optimizeFirebase" class="preset-card" disabled title="Download the Firebase / CMS file">
                         <span class="preset-body">
                             <span class="preset-title">Firebase / CMS</span>
-                            <span class="preset-desc">Fits 1000 × 1000 px, JPG, 300 KB target. For storage-capped CMS uploads.</span>
+                            <span class="preset-specs">Max 1000×1000 · JPG · 300&nbsp;KB</span>
                         </span>
                         <span class="preset-action"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"></use></svg><span>Download</span></span>
                     </button>
@@ -1680,26 +1666,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         <div><label for="customPresetTarget" class="field-label">Target KB</label><input type="number" id="customPresetTarget" min="1" placeholder="Optional"></div>
                         <div><label for="customPresetSuffix" class="field-label">File suffix</label><input type="text" id="customPresetSuffix" maxlength="30" placeholder="blog"></div>
                     </div>
-                    <button id="saveCustomPreset" class="btn btn-soft">Save Preset Locally</button>
+                    <button id="saveCustomPreset" class="btn btn-soft">Save preset</button>
                     <div id="savedPresetControls" class="saved-preset-row hidden">
                         <div class="select-wrap"><select id="savedPresetSelect" aria-label="Saved custom preset"></select></div>
                         <button id="deleteCustomPreset" class="btn btn-danger" title="Delete selected preset" aria-label="Delete selected preset"><svg class="icon"><use href="#i-x"></use></svg></button>
                     </div>
-                    <button id="runCustomPreset" class="btn btn-primary" disabled>Download Selected Preset</button>
-                    <p class="hint">Custom presets stay only in this browser.</p>
+                    <button id="runCustomPreset" class="btn btn-primary" disabled>Download preset</button>
                 </div>
             </details>
             <div class="check-row">
                 <input id="optimizeAllowResize" type="checkbox">
-                <label for="optimizeAllowResize">Allow smaller JPG/WEBP dimensions to meet target KB</label>
+                <label for="optimizeAllowResize">Allow smaller dimensions (JPG/WebP)</label>
             </div>
-            <p class="hint">PNG presets with a target KB automatically shrink dimensions and preserve transparency.</p>
-            <p id="optimizeResult" class="hint output-result" role="status"></p>
+            <p id="optimizeResult" class="output-result" role="status"></p>
         </div>
 
         <div id="tab-export" class="tab-content stack">
             <div>
-                <label for="fileName" class="field-label">File name for active image</label>
+                <label for="fileName" class="field-label">File name</label>
                 <input type="text" id="fileName" value="edited_image">
             </div>
             <div>
@@ -1713,22 +1697,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 </div>
             </div>
             <div>
-                <label for="targetFileSize" class="field-label">Target file size (KB, optional)</label>
-                <input type="number" id="targetFileSize" placeholder="e.g., 500" aria-describedby="targetFileSizeHint">
-                <p id="targetFileSizeHint" class="hint">Leave blank for full quality at the current dimensions.</p>
+                <label for="targetFileSize" class="field-label">Target size (KB)<span class="val hidden" id="pngResize">Auto-resize</span></label>
+                <input type="number" id="targetFileSize" placeholder="Optional">
             </div>
             <div class="check-row">
                 <input id="exportAllowResize" type="checkbox">
-                <label for="exportAllowResize">Allow smaller dimensions to meet target KB</label>
+                <label for="exportAllowResize">Allow smaller dimensions</label>
             </div>
             <details id="qualityContainer" class="subpanel">
                 <summary>Advanced</summary>
                 <label for="quality" class="field-label">Quality <span class="val" id="qualityValue">100%</span></label>
-                <input type="range" id="quality" min="0.1" max="1" step="0.05" value="1" aria-describedby="qualityHint">
-                <p id="qualityHint" class="hint">Lower quality makes a smaller file without changing dimensions. Available when no target size is set.</p>
+                <input type="range" id="quality" min="0.1" max="1" step="0.05" value="1">
             </details>
             <div class="stack-sm">
-                <button id="previewExport" class="btn" disabled>Preview compressed image</button>
+                <button id="previewExport" class="btn" disabled>Preview</button>
                 <button id="downloadActiveButton" class="btn btn-primary" disabled title="Download the currently active edited image">
                     <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Download Active Image
                 </button>
@@ -1740,7 +1722,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     <button id="shareImageButton" class="btn" disabled title="Share the active image"><svg class="icon" aria-hidden="true"><use href="#i-share"></use></svg>Share</button>
                 </div>
             </div>
-            <p id="exportMessage" class="hint output-result" role="status"></p>
+            <p id="exportMessage" class="output-result" role="status"></p>
         </div>
 
         <div class="panel-spacer"></div>
@@ -1838,7 +1820,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         <path fill="#ecd3b7" d="M38 16v-1h2v-1h2v-1h4v1h2v1h-5v1Z"/>
                         <path fill="#fff1da" d="M40 14h3v1h-3zm6 1h1v1h-1Z"/>
                         <path fill="#e5c7a8" d="M39 21h3v2h5v-1h2v2h-2v1h-6v-1h-2Z"/>
-                        <g class="galgo-eye">
+                        <g>
                             <path fill="#38202a" d="M38 20h1v-2h2v-1h5v1h2v1h2v1h-2v2h-2v1h-5v-1h-2v-1h-1Z"/>
                             <path fill="#9b5030" d="M45 19h2v2h-1v1h-2v-1h1Z"/>
                             <path fill="#ffefd2" d="M41 18h2v2h-2Z"/>
@@ -1922,7 +1904,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <button id="previewDownload" class="btn btn-primary">Download this image</button>
                 <button id="previewClose" class="btn">Close</button>
             </div>
-            <p class="hint">Compare at matching output dimensions. At 1:1, scroll to inspect detail. Preview shows the active image only.</p>
         </div>
     </dialog>
     <div id="notificationArea" role="status"></div>
@@ -2040,7 +2021,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const favoritePreset = getEl('favoritePreset');
         const optimizeAllowResize = getEl('optimizeAllowResize');
         const exportAllowResize = getEl('exportAllowResize');
-        const targetFileSizeHint = getEl('targetFileSizeHint');
         const optimizeResult = getEl('optimizeResult');
         const previewExport = getEl('previewExport');
         const outputPreview = getEl('outputPreview');
@@ -3429,7 +3409,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         function setDrawingTool(tool) {
             drawingTool = tool;
             getEl('strokeOptions').classList.toggle('hidden', tool === 'redact');
-            getEl('redactHelp').classList.toggle('hidden', tool !== 'redact');
             Object.keys(drawToolButtons).forEach(name => drawToolButtons[name].classList.toggle('active', name === tool));
             textOptions.classList.toggle('hidden', tool !== 'text');
             lineWidthSlider.closest('div').classList.toggle('hidden', tool === 'text');
@@ -4126,17 +4105,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             targetFileSizeInput.disabled = activeImageIndex === -1;
             exportAllowResize.disabled = isPng || !hasTarget || activeImageIndex === -1;
             exportAllowResize.closest('.check-row').style.display = isPng || !hasTarget ? 'none' : '';
-            getEl('qualityValue').textContent = `${qualityPercent}%`;
-            if (hasTarget) {
-                targetFileSizeHint.textContent = isPng
-                    ? 'Dimensions shrink automatically to meet your target. Transparency is preserved.'
-                    : 'Quality is chosen automatically to meet your target. Dimensions stay the same unless you allow smaller ones.';
-            } else {
-                targetFileSizeHint.textContent = !isPng && qualityPercent < 100
-                    ? `Exports at ${qualityPercent}% quality and the current dimensions. Adjust quality in Advanced.`
-                    : 'Leave blank for full quality at the current dimensions.';
-                if (isPng) targetFileSizeHint.textContent += ' A PNG target automatically shrinks dimensions and preserves transparency.';
-            }
+            qualityValue.textContent = `${qualityPercent}%`;
+            getEl('pngResize').classList.toggle('hidden', !isPng || !hasTarget);
         }
         fileFormatSelect.addEventListener('change', updateQualityVisibility);
         targetFileSizeInput.addEventListener('input', updateQualityVisibility);
