@@ -143,7 +143,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
         .wordmark {
             font-family: 'Freemaged Wordmark', Impact, 'Arial Narrow', sans-serif;
-            font-size: 23px;
+            font-size: 26px;
             font-weight: 800;
             line-height: 1;
             letter-spacing: .01em;
@@ -162,12 +162,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             --text: #ededed;
             --text-muted: #b0b0b0;
             --text-dim: #858585;
-            --accent: #ededed;
-            --accent-hover: #ffffff;
-            --accent-text: #ededed;
-            --accent-fg: #000000;
-            --accent-soft: #181818;
-            --accent-border: #777777;
+            --accent: #80f2c3;
+            --accent-hover: #a2ffda;
+            --accent-text: var(--accent);
+            --accent-fg: #0a211b;
+            --accent-soft: #102a23;
+            --accent-border: #397662;
             --shadow-md: none;
             --shadow-lg: none;
             --focus: #ffffff;
@@ -188,11 +188,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             --text: #171717;
             --text-muted: #525252;
             --text-dim: #6b6b6b;
-            --accent: #171717;
-            --accent-hover: #333333;
-            --accent-text: #171717;
-            --accent-soft: #eeeeee;
-            --accent-border: #737373;
+            --accent: #006b50;
+            --accent-hover: #00503c;
+            --accent-text: var(--accent);
+            --accent-soft: #daf7ed;
+            --accent-border: #6ab39e;
             --shadow-md: none;
             --shadow-lg: none;
             --focus: #171717;
@@ -263,9 +263,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             border-bottom: none;
         }
         .version {
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 600;
-            color: var(--text-dim);
+            color: var(--accent-text);
             background-color: transparent;
             border: none;
             border-radius: var(--r);
@@ -369,6 +369,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { transition-duration: .01ms !important; }
         }
+
+        .brand-icon { color: var(--accent); align-self: center; }
+        .wordmark { color: var(--text); }
     </style>
 </head>
 <body>
@@ -382,7 +385,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="shell">
 
         <div class="topbar">
-            <a class="brand" href="../"><span class="wordmark">Freemaged</span> <span class="version">v2.3</span></a>
+            <a class="brand" href="../index.html"><svg class="brand-icon" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><path fill="currentColor" d="M1 1h24v6H7v18H1zm9 9h12v6H10zM10 25l7-7 7 7z"/></svg><span class="wordmark">Freemaged</span> <span class="version">v3.0</span></a>
             <button id="themeToggle" class="icon-btn" title="Switch to light theme" aria-label="Switch to light theme">
                 <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
             </button>
@@ -396,7 +399,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <main>
             <section>
                 <h2>How it works</h2>
-                <p>Resize, crop, draw, adjust, and export images right in your browser. No account or installation needed.</p>
+                <p>Resize, crop, redact, draw, adjust, and export images right in your browser. No account or installation needed.</p>
                 <p>All image processing happens on your device. Files stay in your browser's memory while you work, and downloads are created there too. Images are never uploaded to a server.</p>
             </section>
 
@@ -413,7 +416,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </main>
 
         <footer>
-            <a class="btn" href="../">
+            <a class="btn" href="../index.html">
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
                 Go Back to the Editor
             </a>
@@ -445,6 +448,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             });
         })();
     </script>
-    <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e135a7bceccf4977997c0bb875fff165"}'></script><!-- End Cloudflare Web Analytics -->
+    <script>
+        // A downloaded copy makes no network requests.
+        if (location.protocol === 'https:') {
+            const beacon = document.createElement('script');
+            beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+            beacon.dataset.cfBeacon = '{"token": "e135a7bceccf4977997c0bb875fff165"}';
+            document.head.appendChild(beacon);
+        }
+    </script>
 </body>
 </html>

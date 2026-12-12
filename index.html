@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Freemaged - Free Image Editor v2.3</title>
+    <title>Freemaged - Free Image Editor v3.0</title>
     <meta name="description" content="Freemaged is a free, privacy-focused browser image editor that runs entirely in your browser.">
     <meta name="keywords" content="image editor, online image editor, privacy, open source, freemaged">
     <link rel="canonical" href="https://freemaged.fran.md/">
@@ -143,7 +143,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
         .wordmark {
             font-family: 'Freemaged Wordmark', Impact, 'Arial Narrow', sans-serif;
-            font-size: 23px;
+            font-size: 26px;
             font-weight: 800;
             line-height: 1;
             letter-spacing: .01em;
@@ -151,7 +151,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         /* ============================================================
-           Freemaged v2.3 — hand-written design system, zero dependencies
+           Freemaged v3.0 — hand-written design system, zero dependencies
            ============================================================ */
 
         :root {
@@ -172,12 +172,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             --text-muted: #b0b0b0;
             --text-dim: #858585;
 
-            --accent: #ededed;
-            --accent-hover: #ffffff;
-            --accent-text: #ededed;
-            --accent-fg: #000000;
-            --accent-soft: #181818;
-            --accent-border: #777777;
+            --accent: #80f2c3;
+            --accent-hover: #a2ffda;
+            --accent-text: var(--accent);
+            --accent-fg: #0a211b;
+            --accent-soft: #102a23;
+            --accent-border: #397662;
             --accent-drop: rgba(255, 255, 255, .06);
 
             --success: #10b981;
@@ -223,11 +223,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             --text-muted: #525252;
             --text-dim: #6b6b6b;
 
-            --accent: #171717;
-            --accent-hover: #333333;
-            --accent-text: #171717;
-            --accent-soft: #eeeeee;
-            --accent-border: #737373;
+            --accent: #006b50;
+            --accent-hover: #00503c;
+            --accent-text: var(--accent);
+            --accent-soft: #daf7ed;
+            --accent-border: #6ab39e;
             --accent-drop: rgba(0, 0, 0, .05);
 
             --danger-soft: rgba(239, 68, 68, .08);
@@ -259,15 +259,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             color: var(--text);
             background-color: var(--bg-app);
             overscroll-behavior: none;
-            display: flex;
-            flex-direction: column;
             overflow: hidden;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-        }
-
-        @media (min-width: 768px) {
-            body { flex-direction: row; }
         }
 
         h1, h2, h3, h4, p { margin: 0; }
@@ -314,94 +308,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         /* ---------------- layout ---------------- */
         #controlPanel {
-            width: 100%;
-            max-width: 21.6rem;
-            flex-shrink: 0;
-            height: 100vh;
-            height: 100dvh;
+            height: 100%;
+            width: clamp(292px, 26vw, 346px);
             display: flex;
             flex-direction: column;
-            padding: 16px;
+            padding: 0 18px 16px;
             background-color: var(--bg-panel);
             border-right: 1px solid var(--border);
             overflow-y: auto;
-        }
-
-        @media (min-width: 768px) {
-            #controlPanel { width: 21.6rem; }
-        }
-
-        /* Mobile slide-in menu (class toggled by JS, mirrored by media query so
-           there is no flash before the layout script runs). */
-        @media (max-width: 767px) {
-            #controlPanel {
-                position: fixed;
-                top: 0;
-                left: 0;
-                height: 100%;
-                z-index: 50;
-                transform: translateX(-100%);
-                transition: transform .3s ease-in-out;
-                box-shadow: var(--shadow-lg);
-            }
-            #controlPanel.open { transform: translateX(0); }
-        }
-
-        #controlPanel.mobile-menu {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 100%;
-            z-index: 50;
-            transform: translateX(-100%);
-            transition: transform .3s ease-in-out;
-            box-shadow: var(--shadow-lg);
-        }
-        #controlPanel.mobile-menu.open { transform: translateX(0); }
-
-        #menuBackdrop {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, .55);
-            backdrop-filter: blur(2px);
-            z-index: 49;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity .3s ease-in-out;
-        }
-        #menuBackdrop.open { opacity: 1; pointer-events: auto; }
-
-        #hamburgerBtn {
-            position: fixed;
-            top: 12px;
-            left: 12px;
-            z-index: 50;
-            width: 38px;
-            height: 38px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: var(--r);
-            border: 1px solid var(--border-strong);
-            background-color: var(--bg-panel);
-            color: var(--text);
-            cursor: pointer;
-            box-shadow: var(--shadow-md);
-            transition: background-color var(--t), color var(--t);
-        }
-        #hamburgerBtn:hover { background-color: var(--surface-3); }
-        @media (min-width: 768px) { #hamburgerBtn { display: none; } }
-
-        /* ---------------- panel header ---------------- */
-        .panel-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 16px;
         }
 
         .logo {
@@ -414,13 +328,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             gap: 6px;
             white-space: nowrap;
         }
-        .logo .mark { color: var(--accent-text); }
 
         .version {
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 600;
             letter-spacing: .02em;
-            color: var(--text-dim);
+            color: var(--accent-text);
             background-color: transparent;
             border: none;
             border-radius: var(--r);
@@ -449,7 +362,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .icon-btn:disabled { opacity: .3; cursor: not-allowed; }
 
         /* ---------------- typography helpers ---------------- */
-        .section { margin-bottom: 16px; }
 
         .field-label {
             display: flex;
@@ -710,11 +622,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .btn-danger:hover:not(:disabled) { background-color: var(--danger-soft); border-color: var(--error); color: var(--danger-text); }
 
         /* ---------------- upload ---------------- */
-        .upload-section { margin-bottom: 8px; }
-        .upload-row { display: flex; flex-direction: column; align-items: stretch; gap: 7px; }
-        .upload-btn { width: 100%; white-space: nowrap; }
-        .upload-btn,
-        #resetImage { min-height: 44px; padding-block: 11px; }
         .upload-name {
             font-size: 12px;
             color: var(--text-muted);
@@ -727,27 +634,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .upload-name:empty { display: none; }
 
         /* ---------------- thumbnails ---------------- */
-        .section-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 8px;
-        }
         .count-pill {
             font-size: 11px;
             font-weight: 500;
             color: var(--text-dim);
             font-variant-numeric: tabular-nums;
-        }
-
-        .thumb-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            max-height: 176px;
-            overflow-y: auto;
-            padding: 2px;
         }
 
         .thumb {
@@ -799,18 +690,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         @media (hover: none) { .thumb-remove { opacity: 1; } }
 
         /* ---------------- tabs ---------------- */
-        .tab-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            padding: 1px;
-            background-color: var(--border);
-            margin-bottom: 18px;
-        }
-
         .tab-button {
             display: flex;
-            flex-direction: row;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 6px;
@@ -826,14 +708,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             cursor: pointer;
             transition: background-color var(--t), border-color var(--t), color var(--t);
         }
-        .tab-button .icon { width: 15px; height: 15px; }
         .tab-button:hover { background-color: var(--surface-3); color: var(--text); }
-        .tab-button.active {
-            background-color: var(--surface-3);
-            box-shadow: inset 0 -2px 0 var(--accent);
-            color: var(--accent-text);
-        }
-
         .tab-content { display: none; }
         .tab-content.active { display: block; }
 
@@ -921,31 +796,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             min-width: 0;
         }
 
-        .credits {
-            margin-top: 14px;
-            padding-top: 14px;
-            border-top: 1px solid var(--border);
-            font-size: 11.5px;
-            line-height: 1.7;
-            color: var(--text-dim);
-        }
-        .credits-links {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 5px;
-        }
-        .credits-links span { white-space: nowrap; }
-        .credits a {
-            color: var(--text-muted);
-            text-decoration: none;
-            border-bottom: 1px solid var(--border-strong);
-            transition: color var(--t), border-color var(--t);
-        }
-        .credits a:hover { color: var(--accent-text); border-color: var(--accent-border); }
-
-        /* ---------------- canvas stage ---------------- */
         #canvasHost {
             flex: 1 1 auto;
             min-width: 0;
@@ -1060,32 +910,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         .empty-state { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-        .empty-icon {
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: var(--r);
-            border: none;
-            background-color: transparent;
-            color: var(--text-dim);
-            margin-bottom: 12px;
-        }
-        .empty-icon .icon { width: 24px; height: 24px; }
-        .empty-title { font-size: 15px; font-weight: 600; color: var(--text); }
         .empty-sub { font-size: 13px; color: var(--text-muted); }
-        .kbd {
-            display: inline-block;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 11px;
-            padding: 1px 5px;
-            border-radius: var(--r);
-            border: 1px solid var(--border-strong);
-            background-color: var(--surface-2);
-            color: var(--text-muted);
-        }
-
         .loading-state { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 
         #dropOverlay {
@@ -1270,6 +1095,201 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 transition-duration: .01ms !important;
             }
         }
+
+        .brand-icon { color: var(--accent); align-self: center; }
+        .wordmark { color: var(--text); }
+        body {
+            display: grid;
+            grid-template-columns: auto auto minmax(0, 1fr);
+            grid-template-rows: auto minmax(0, 1fr) auto;
+            height: 100dvh;
+        }
+        .panel-header, .start-footer {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 26px;
+            height: 68px;
+            border-bottom: 1px solid var(--border);
+            margin: 0;
+        }
+        .logo { gap: 9px; }
+        .header-actions { gap: 8px; }
+        .icon-btn { width: 38px; height: 38px; }
+        .privacy {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-right: 1px solid var(--border);
+            padding-right: 18px;
+            margin-right: 6px;
+        }
+        .privacy .icon { color: var(--accent); }
+        .start-footer {
+            height: 54px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            border-bottom: 0;
+        }
+        .start-footer a { text-decoration: none; }
+        .start-footer a:hover { color: var(--accent); }
+        body:not(.editing) :is(#controlPanel, .tab-grid, #canvas-controls, .add-files, #undoButton, #redoButton, #clearAllButton),
+        .editing :is(.start-footer, .privacy), #closePanel { display: none; }
+        #canvasHost {
+            grid-column: 3;
+            background-color: var(--stage);
+            background-image: radial-gradient(color-mix(in srgb, var(--text) 11%, transparent) .85px, transparent 1px);
+            background-size: 20px 20px;
+            padding: 84px 24px 78px;
+        }
+        .canvas-container { background: transparent; border: none; }
+        #canvasMessage { background: transparent; pointer-events: auto; overflow-y: auto; }
+        .empty-state { margin: auto; gap: 0; }
+        .prints {
+            width: 180px;
+            height: 124px;
+            position: relative;
+            margin: 16px 0 37px;
+            isolation: isolate;
+        }
+        #landscape, .prints::before, .prints::after {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 5px solid #fff8ed;
+            box-shadow: 0 5px 15px #08052842;
+            background: #b59afe;
+            transform: rotate(-3deg);
+        }
+        .prints::before, .prints::after { content: ""; transform: rotate(-14deg); z-index: -1; }
+        .prints::after { background: #65dcb5; transform: rotate(10deg); z-index: -2; }
+        .sparkles { position: absolute; left: -60px; top: -18px; width: 300px; color: var(--accent); }
+        .empty-title { font-size: clamp(32px, 4vw, 46px); letter-spacing: -.045em; line-height: 1.18; color: var(--text); }
+        .empty-sub { font-size: 15px; margin-top: 10px; }
+        .choose { margin: 28px 0 14px; height: 50px; width: 238px; font-size: 16px; gap: 10px; }
+        .choose .icon { width: 19px; height: 19px; }
+        .paste-tip, .sample { font-size: 13px; }
+        kbd { border: 1px solid var(--border); padding: 2px 5px; background: var(--surface-2); }
+        .sample { margin-top: 22px; color: var(--accent-text); border: 0; background: transparent; cursor: pointer; padding: 10px; }
+        .sample:hover { text-decoration: underline; }
+        .tab-grid {
+            display: grid;
+            gap: 1px;
+            grid-template-columns: 80px;
+            grid-auto-rows: 72px;
+            align-content: start;
+            background: var(--bg-panel);
+            padding: 10px 0;
+            margin: 0;
+            border-right: 1px solid var(--border);
+        }
+        .tab-button .icon { width: 21px; height: 21px; }
+        .tab-button.active { color: var(--accent-text); box-shadow: inset 3px 0 var(--accent); background: var(--accent-soft); }
+        .tool-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-block: 18px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+        .tool-heading h2 { font-size: 19px; letter-spacing: -.02em; }
+        .sizes { display: flex; gap: 4px; }
+        .sizes .btn { padding: 7px 0; font-size: 12px; }
+        .scope-row:has(input:disabled) { display: none; }
+        #resetImage { margin: 14px 0 0; }
+        #imageSelectorContainer {
+            position: absolute;
+            inset: 0 0 auto;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 8px 16px;
+        }
+        .thumb-grid { display: flex; gap: 6px; overflow: auto; padding: 0; min-width: 0; }
+        .thumb-grid:has(.thumb:nth-child(2)) + .upload-name { display: none; }
+        #canvasViewport {
+            background: conic-gradient(var(--surface-3) 25%, var(--surface-2) 0 50%, var(--surface-3) 0 75%, var(--surface-2) 0) 0 0 / 20px 20px;
+        }
+        .thumb { height: 44px; flex: none; }
+        .thumb button:first-child { padding: 0; border: none; width: 100%; height: 100%; cursor: pointer; }
+        .thumb:focus-within { border-color: var(--focus); }
+        #imageCount { flex: none; }
+        #canvas-controls {
+            flex-direction: row;
+            bottom: 18px;
+            right: 50%;
+            transform: translateX(50%);
+            background: var(--border);
+        }
+        .fab { width: 40px; height: 40px; }
+        .fab-label { font-size: 12px; }
+        #zoomValue { display: grid; place-items: center; min-width: 60px; background: var(--bg-panel); font-size: 12px; }
+        #notificationArea { bottom: 72px; }
+        .notification { pointer-events: none; }
+        .tool-button { padding-inline: 5px; }
+        @media (max-width: 767px) {
+            body.editing { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+            .panel-header, .start-footer { padding: 0 14px; height: 56px; }
+            .start-footer { font-size: 11px; }
+            .privacy { border: 0; padding: 0; margin: 0; font-size: 11px; }
+            .header-actions { gap: 0; }
+            .logo { gap: 5px; }
+            .logo .wordmark { font-size: 21px; }
+            .brand-icon { width: 20px; }
+            .editing .logo :is(.wordmark, .version) { display: none; }
+            .add-files { width: auto; padding-inline: 8px; }
+            .empty-sub { max-width: 270px; }
+            .paste-tip { display: none; }
+            .sample { margin-top: 0; }
+            #canvasHost { padding: 70px 10px 62px; }
+            #controlPanel.open + #canvasHost:not(:fullscreen) { padding: 10px; }
+            #controlPanel.open + #canvasHost:not(:fullscreen) :is(#imageSelectorContainer, #canvas-controls) { display: none; }
+            #canvas-controls { bottom: 10px; }
+            .fab { width: 39px; height: 42px; }
+            .tab-grid {
+                grid-column: 1 / -1;
+                grid-row: 4;
+                grid-template-columns: repeat(6, 1fr);
+                grid-auto-rows: 60px;
+                border: none;
+                border-top: 1px solid var(--border);
+                padding: 0 0 env(safe-area-inset-bottom);
+            }
+            .tab-button { font-size: 10px; padding: 3px 0; }
+            .tab-button.active { color: var(--accent-text); box-shadow: inset 0 2px var(--accent); }
+            #controlPanel {
+                grid-column: 1 / -1;
+                grid-row: 3;
+                width: 100%;
+                max-width: none;
+                height: auto;
+                max-height: min(48dvh, 440px);
+                border-top: 1px solid var(--border-strong);
+                z-index: 40;
+                box-shadow: 0 -10px 32px #0003;
+            }
+            #controlPanel:not(.open) { display: none; }
+            .tool-heading { position: sticky; top: 0; z-index: 2; background: var(--bg-panel); padding-block: 5px; }
+            #closePanel { display: flex; }
+            #notificationArea { bottom: auto; top: 60px; }
+        }
+        @media (max-width: 420px) {
+            .privacy { position: absolute; top: 74px; left: 50%; transform: translateX(-50%); white-space: nowrap; z-index: 1; }
+        }
+        @media (max-height: 620px) {
+            .privacy, .prints, .paste-tip { display: none; }
+            .sample, .choose { margin-top: 10px; margin-bottom: 0; }
+            .tab-grid { overflow-y: auto; }
+            .editing #canvasHost { padding-top: 62px; padding-bottom: 54px; }
+        }
     </style>
 </head>
 
@@ -1311,17 +1331,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     </svg>
 
-    <button id="hamburgerBtn" aria-label="Toggle menu" title="Toggle menu">
-        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-menu"></use></svg>
-    </button>
-
-    <div id="menuBackdrop"></div>
-
-    <div id="controlPanel" class="control-panel thin-scroll">
-
+    <input type="file" id="imageUpload" accept="image/*" multiple hidden>
         <div class="panel-header">
-            <h1 class="logo"><span class="mark wordmark">Freemaged</span> <span class="version">v2.3</span></h1>
+            <h1 class="logo"><svg class="brand-icon" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><path fill="currentColor" d="M1 1h24v6H7v18H1zm9 9h12v6H10zM10 25l7-7 7 7z"/></svg><span class="mark wordmark">Freemaged</span> <span class="version">v3.0</span></h1>
             <div class="header-actions">
+                <span class="privacy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v6q1 7 9 10 8-3 9-10V6Z M8 12l3 3 5-6"/></svg>Images stay on your device</span>
+                <button class="btn add-files" data-open><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add images</button>
                 <button id="themeToggle" class="icon-btn" title="Switch to light theme" aria-label="Switch to light theme">
                     <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
                 </button>
@@ -1336,30 +1351,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 </button>
             </div>
         </div>
-
-        <div class="section upload-section">
-            <span class="field-label">Upload image(s) or paste (Ctrl+V)</span>
-            <div class="upload-row">
-                <label class="btn btn-primary upload-btn">
-                    <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
-                    Choose Files
-                    <input type="file" id="imageUpload" accept="image/*" multiple class="hidden">
-                </label>
-                <p id="loadedFileName" class="upload-name"></p>
-            </div>
-        </div>
-
-        <div id="imageSelectorContainer" class="section hidden">
-            <div class="section-head">
-                <span class="field-label" style="margin-bottom:0">Images</span>
-                <span id="imageCount" class="count-pill"></span>
-            </div>
-            <div id="imageSelectorList" class="thumb-grid thin-scroll"></div>
-        </div>
-
-        <button id="resetImage" class="btn btn-danger section" disabled title="Reset active image to its original state">
-            <svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"></use></svg>Reset Active Image
-        </button>
 
         <nav class="tab-grid" aria-label="Editor tools">
             <button class="tab-button active" data-tab="resize" title="Resize options" aria-pressed="true">
@@ -1382,10 +1373,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </button>
         </nav>
 
+    <div id="controlPanel" class="control-panel thin-scroll">
+        <div class="tool-heading">
+            <h2 id="toolTitle">Resize</h2>
+            <button class="icon-btn" id="closePanel" aria-label="Close settings"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
         <div id="tab-resize" class="tab-content stack active">
             <div>
                 <label for="resizePercent" class="field-label">Resize by percentage <span class="val"><span id="resizePercentValue">100</span>%</span></label>
                 <input type="range" id="resizePercent" min="1" max="200" value="100">
+            </div>
+            <div class="sizes" aria-label="Quick resize">
+                <button class="btn" data-size="25">25%</button>
+                <button class="btn" data-size="50">50%</button>
+                <button class="btn" data-size="75">75%</button>
+                <button class="btn" data-size="100">100%</button>
+                <button class="btn" data-size="200">200%</button>
             </div>
             <div class="grid-2">
                 <div>
@@ -1405,7 +1408,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <input id="resizeAll" type="checkbox" disabled>
                 <label for="resizeAll">Resize every loaded image by this percentage</label>
             </div>
-            <button id="applyResize" class="btn btn-primary" disabled title="Apply current resize settings">Apply Resize to Active</button>
+            <button id="applyResize" class="btn btn-primary" disabled title="Apply current resize settings">Apply resize</button>
         </div>
 
         <div id="tab-crop" class="tab-content stack">
@@ -1496,6 +1499,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     <button id="ellipseTool" class="btn tool-button" disabled title="Ellipse (hold Shift for a circle)"><svg class="icon" aria-hidden="true"><use href="#i-ellipse"></use></svg>Ellipse</button>
                     <button id="textTool" class="btn tool-button" disabled title="Add text or a watermark"><svg class="icon" aria-hidden="true"><use href="#i-type"></use></svg>Text</button>
                 </div>
+                <button id="redactTool" class="btn tool-button" style="margin-top:8px">Redact with solid black</button>
+                <p id="redactHelp" class="hint hidden">Drag over sensitive details, then apply the drawing before exporting. The original stays in this session.</p>
                 <p class="hint" style="margin-top:8px">Hold Shift for straight angles, squares, and circles.</p>
             </div>
             <div id="strokeOptions" class="grid-2">
@@ -1701,17 +1706,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div class="info-row"><span>Current</span><span id="currentDimensions" class="info-val">N/A</span></div>
             </div>
 
-            <div class="credits">
-                <p>This exists because all other sites are greedy.</p>
-                <div class="credits-links">
-                    <a href="about/">About this tool.</a>
-                    <span>Made by <a href="https://fran.md" target="_blank" rel="noopener noreferrer">fran.md</a></span>
-                </div>
-            </div>
         </div>
+        <button id="resetImage" class="btn btn-danger" disabled title="Reset active image to its original state">
+            <svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"></use></svg>Reset Active Image
+        </button>
+
     </div>
 
     <div id="canvasHost">
+        <div id="imageSelectorContainer" class="hidden">
+            <span id="imageCount" class="count-pill"></span>
+            <div id="imageSelectorList" class="thumb-grid thin-scroll"></div>
+            <span id="loadedFileName" class="upload-name"></span>
+        </div>
         <div class="canvas-container">
             <div id="canvasViewport">
                 <canvas id="imageCanvas"></canvas>
@@ -1722,9 +1729,53 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         <div id="canvasMessage">
             <div class="empty-state">
-                <div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></div>
-                <p class="empty-title">Drop images here to start editing</p>
-                <p class="empty-sub">or use <strong>Choose Files</strong> in the panel · paste with <span class="kbd">Ctrl</span> <span class="kbd">V</span></p>
+                <div class="prints" aria-hidden="true">
+                    <svg id="landscape" xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 360 240">
+                        <defs>
+                            <linearGradient id="sky" x2="0" y2="1">
+                                <stop stop-color="#6454ad"/><stop offset=".38" stop-color="#dd82ac"/>
+                                <stop offset=".74" stop-color="#ff916c"/><stop offset="1" stop-color="#ffd77b"/>
+                            </linearGradient>
+                            <linearGradient id="lake" x2="0" y2="1">
+                                <stop stop-color="#fba083"/><stop offset=".45" stop-color="#ac70a8"/><stop offset="1" stop-color="#5b51a2"/>
+                            </linearGradient>
+                            <path id="pine" d="M0 0l-3 15 1-1-4 10 2-1-5 11 4-2-7 13 10-2v8h4v-8l10 2-7-13 4 2-5-11 2 1-4-10 1 1Z"/>
+                        </defs>
+                        <path fill="url(#sky)" d="M0 0h360v150H0z"/>
+                        <circle cx="223" cy="98" r="47" fill="#fff1b3"/>
+                        <path fill="#ffd4b0" d="M0 59h105l-13-3H65l-10-4H0zM100 68h58l-17-2h-31zM270 37h90V26h-35l-9 6h-28zM230 83h76l-32-4h-23z"/>
+                        <path fill="#ba5880" d="M0 127l65-38 16 9 51-34 44 40 22-9 16 14 28 9 69-48 49 21v68H0Z"/>
+                        <path fill="#ffb28e" d="M88 94l44-30 44 40-28-19 3 9-18-15-9 9 3-10zM269 99l42-29 18 8-15 2-11 11 1-8Z"/>
+                        <path fill="#69488a" d="M0 63l33 17 7-3 61 43 29-11 38 16 17-4 35 13 60-29 18 3 62-43v88H0Z"/>
+                        <path fill="#382f69" d="M0 85l82 44 34 2 58 15 82-14 42-15 62-23v64H0Z"/>
+                        <path fill="url(#lake)" d="M0 146h360v94H0z"/>
+                        <path fill="#ffcd92" d="M189 148h65l-27 2 17 2-46 2 20-3zm12 10h40v2h-40zm13 7h42l-48 3zm-23 9h40l-17 3zm24 10h27l-35 3zm-18 12h42l-33 2z"/>
+                        <path fill="#413670" d="M0 150l139 13-54 1 27 7H0zm360 3-91 9 91 6zM26 188h143l-48 4zm199 23h99v5z"/>
+                        <g fill="#22204e">
+                            <path d="M0 99l55 29 23 21 39 7-117 3zm360 10-26 17-42 16-43 7 111 2Z"/>
+                            <use href="#pine" transform="translate(58 102) scale(.8)"/><use href="#pine" transform="translate(78 118) scale(.65)"/>
+                            <use href="#pine" transform="translate(317 110) scale(.6)"/><use href="#pine" transform="translate(335 86)"/>
+                        </g>
+                        <g fill="#111332">
+                            <path d="M0 142l58 23 19 18 52 17 32 27 47 13H0zm360 33-40 13-13 16-47 7-42 29h142Z"/>
+                            <use href="#pine" transform="translate(18 34) scale(3.2)"/><use href="#pine" transform="translate(53 78) scale(2.4)"/>
+                            <use href="#pine" transform="translate(89 134) scale(1.4)"/><use href="#pine" transform="translate(118 167)"/>
+                            <use href="#pine" transform="translate(282 169)"/><use href="#pine" transform="translate(311 125) scale(1.7)"/>
+                            <use href="#pine" transform="translate(349 61) scale(3)"/>
+                        </g>
+                        <path fill="none" stroke="#3b2559" stroke-width="2" d="M140 38q7 0 10 5 2-6 9-7m-44-10q5 0 7 4 1-4 6-5m42 3q5 0 6 3 2-4 6-4"/>
+                    </svg>
+                    <svg class="sparkles" viewBox="0 0 300 160">
+                        <path fill="currentColor" d="M35 22q1 15 14 16-13 1-14 16-1-15-14-16 13-1 14-16m-16 36 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm249 40q1 17 16 18-15 1-16 18-1-17-16-18 15-1 16-18m13-17 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+                    </svg>
+                </div>
+                <h2 class="empty-title">Drop images here</h2>
+                <p class="empty-sub">Resize, crop, annotate and compress in your browser.</p>
+                <button class="btn btn-primary choose" data-open>
+                    <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Choose images
+                </button>
+                <p class="paste-tip">or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd></p>
+                <button class="sample" id="trySample">Try a sample image →</button>
             </div>
         </div>
 
@@ -1736,6 +1787,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
 
         <div id="canvas-controls">
+            <span id="zoomValue"></span>
             <button id="zoomInBtn" class="fab" title="Zoom In" aria-label="Zoom in" disabled><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
             <button id="zoomOutBtn" class="fab" title="Zoom Out" aria-label="Zoom out" disabled><svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg></button>
             <button id="actualSizeBtn" class="fab fab-label" title="View at actual pixel size" aria-label="View at actual pixel size" disabled>1:1</button>
@@ -1744,6 +1796,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <button id="fullscreenBtn" class="fab" title="Toggle Fullscreen" aria-label="Toggle fullscreen" disabled><svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg></button>
         </div>
     </div>
+
+    <footer class="start-footer">
+        <a href="about/index.html">About Freemaged</a>
+        <span>Made by <a href="https://fran.md" target="_blank" rel="noopener noreferrer">fran.md</a></span>
+        <a href="https://github.com/frablem/freemaged" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </footer>
 
     <dialog id="clearConfirmDialog" class="confirm-dialog" aria-labelledby="clearConfirmTitle" aria-describedby="clearConfirmText">
         <div class="confirm-dialog-inner">
@@ -1772,7 +1830,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <p class="hint">Compare at matching output dimensions. At 1:1, scroll to inspect detail. Preview shows the active image only.</p>
         </div>
     </dialog>
-    <div id="notificationArea"></div>
+    <div id="notificationArea" role="status"></div>
 
     <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -1797,7 +1855,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const cropContainer = getEl('crop-container');
 
         // Empty-state markup, captured before any loader replaces it.
-        const emptyStateHTML = canvasMessage.innerHTML;
+        let emptyStateHTML = canvasMessage.innerHTML;
 
         // Header & Info
         const themeToggle = getEl('themeToggle');
@@ -1813,10 +1871,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const originalFileSizeEl = getEl('originalFileSize');
         const currentDimensionsEl = getEl('currentDimensions');
 
-        // Mobile Menu
-        const hamburgerBtn = getEl('hamburgerBtn');
         const controlPanel = getEl('controlPanel');
-        const menuBackdrop = getEl('menuBackdrop');
+        const phone = window.matchMedia('(max-width: 767px)');
 
         // Tabs
         const tabButtons = queryAllEl('.tab-button');
@@ -1962,6 +2018,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         let isDrawing = false;
         let isPainting = false;
+        let pendingDrawing = false;
         let drawingTool = 'pen';
         let lastPaintPoint = { x: 0, y: 0 };
         let startPaintPoint = { x: 0, y: 0 };
@@ -1973,11 +2030,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         disableAllControls();
         setupTabs();
         updateQualityVisibility();
-        setupMobileMenu();
+        setupWorkspace();
         setupTheme();
         setupDragAndDrop();
         setupClearConfirmation();
-        adjustLayoutForViewport();
+
         renderCustomPresetOptions();
 
         // --- THEME ---
@@ -2014,7 +2071,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const notification = document.createElement('div');
             notification.className = `notification ${type}`;
             notification.textContent = message;
-            getEl('notificationArea').appendChild(notification);
+            const area = getEl('notificationArea');
+            area.querySelectorAll('.success').forEach(item => item.remove());
+            area.appendChild(notification);
+            while (area.children.length > 2) area.firstElementChild.remove();
             
             requestAnimationFrame(() => {
                 notification.classList.add('show');
@@ -2035,7 +2095,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
         }
 
-        function dataURLtoBlob(dataurl) { return fetch(dataurl).then(res => res.blob()); }
+        function encodeCanvas(canvas, format, quality) {
+            return new Promise((resolve, reject) => {
+                canvas.toBlob(blob => {
+                    if (blob && blob.type === format) resolve(blob);
+                    else reject(new Error('This browser could not encode the selected format.'));
+                }, format, quality);
+            });
+        }
 
         function imageFromSource(src) {
             return new Promise((resolve, reject) => {
@@ -2046,15 +2113,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             });
         }
         
-        function debounce(func, wait) {
-            let timeout;
-            return function executedFunction(...args) {
-                const later = () => { clearTimeout(timeout); func(...args); };
-                clearTimeout(timeout); timeout = setTimeout(later, wait);
-            };
-        }
-
-        // --- STATE MANAGEMENT (Undo/Redo) ---
         function saveState(operationName = "Unknown operation", imageIndex = activeImageIndex) {
             if (imageIndex === -1 || !imageStore[imageIndex]) return;
             const activeImgData = imageStore[imageIndex];
@@ -2094,7 +2152,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 const img = new Image();
                 img.onload = () => {
                     activeImgData.current = img;
-                    setActiveImage(activeImageIndex, false); 
+                    setActiveImage(activeImageIndex);
                     showNotification('Undo successful.', 'success', 1500);
                 };
                 img.onerror = () => showNotification('Error loading previous state.', 'error');
@@ -2113,7 +2171,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 const img = new Image();
                 img.onload = () => {
                     activeImgData.current = img;
-                    setActiveImage(activeImageIndex, false);
+                    setActiveImage(activeImageIndex);
                     showNotification('Redo successful.', 'success', 1500);
                 };
                 img.onerror = () => showNotification('Error loading next state.', 'error');
@@ -2125,6 +2183,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         document.addEventListener('keydown', (e) => {
             const key = typeof e.key === 'string' ? e.key.toLowerCase() : '';
 
+            if (isTextEntryTarget(e.target) || document.querySelector('dialog[open]')) return;
             // Cmd/Ctrl+Shift+Z => redo
             if ((e.ctrlKey || e.metaKey) && e.shiftKey && key === 'z') {
                 if (!redoButton.disabled) {
@@ -2148,14 +2207,46 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         });
 
         // --- UI SETUP & CONTROL ---
-        function setupMobileMenu() {
-            hamburgerBtn.addEventListener('click', toggleMenu);
-            menuBackdrop.addEventListener('click', toggleMenu);
-        }
-
-        function toggleMenu() {
-            controlPanel.classList.toggle('open');
-            menuBackdrop.classList.toggle('open');
+        function setupWorkspace() {
+            if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+                queryEl('.paste-tip kbd').textContent = '⌘';
+                emptyStateHTML = canvasMessage.innerHTML;
+            }
+            document.addEventListener('click', async event => {
+                if (event.target.closest('[data-open]')) imageUpload.click();
+                if (!event.target.closest('#trySample')) return;
+                const svg = new XMLSerializer().serializeToString(getEl('landscape'));
+                try {
+                    const sample = await imageFromSource('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = sample.width;
+                    canvas.height = sample.height;
+                    canvas.getContext('2d').drawImage(sample, 0, 0);
+                    const blob = await encodeCanvas(canvas, 'image/png');
+                    await handleFiles([new File([blob], 'Dusk.png', { type: blob.type })]);
+                } catch {
+                    showNotification('Could not open the sample image.', 'error');
+                }
+            });
+            queryAllEl('[data-size]').forEach(button => button.addEventListener('click', () => {
+                resizePercent.value = button.dataset.size;
+                resizePercent.dispatchEvent(new Event('input'));
+            }));
+            function closePanel() {
+                controlPanel.classList.remove('open');
+                queryEl('.tab-button.active').focus();
+            }
+            getEl('closePanel').addEventListener('click', closePanel);
+            phone.addEventListener('change', () => controlPanel.classList.remove('open'));
+            document.addEventListener('keydown', event => {
+                if (document.querySelector('dialog[open]')) return;
+                if (event.key === 'Escape' && controlPanel.classList.contains('open')) closePanel();
+                if (isTextEntryTarget(event.target)) return;
+                if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'o') {
+                    event.preventDefault();
+                    imageUpload.click();
+                }
+            });
         }
 
         function setupClearConfirmation() {
@@ -2168,6 +2259,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             });
             cancelClearButton.addEventListener('click', () => clearConfirmDialog.close());
             confirmClearButton.addEventListener('click', () => {
+                imageStore.forEach(image => URL.revokeObjectURL(image.original.src));
                 imageStore = [];
                 populateImageSelector();
                 resetToEmptyState();
@@ -2179,22 +2271,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             });
         }
 
-        function adjustLayoutForViewport() {
-            const isDesktop = window.matchMedia('(min-width: 768px)').matches;
-            if (isDesktop) {
-                controlPanel.classList.remove('mobile-menu', 'open');
-                menuBackdrop.classList.remove('open');
-                hamburgerBtn.classList.add('hidden');
-            } else {
-                controlPanel.classList.add('mobile-menu');
-                hamburgerBtn.classList.remove('hidden');
-            }
+        function needsDrawingDecision() {
+            if (!pendingDrawing) return false;
+            if (phone.matches) controlPanel.classList.add('open');
+            applyDrawBtn.focus();
+            showNotification('Apply or cancel your drawing first.', 'info');
+            return true;
         }
 
         function setupTabs() {
             tabButtons.forEach(button => {
                 button.addEventListener('click', () => {
                     const newTab = button.dataset.tab;
+                    if (newTab !== 'draw' && needsDrawingDecision()) return;
+                    getEl('toolTitle').textContent = button.textContent.trim();
+                    if (phone.matches && activeImageIndex !== -1) {
+                        controlPanel.classList.toggle('open', !button.classList.contains('active') || !controlPanel.classList.contains('open'));
+                    }
+                    controlPanel.scrollTop = 0;
                     writePreference('freemaged-last-tab', newTab);
                     
                     if (newTab !== 'crop' && isCropping) cancelCropMode();
@@ -2275,6 +2369,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             optimizeAll.disabled = imageStore.length <= 1;
             if (imageStore.length <= 1) {
                 resizeAll.checked = false;
+                applyResizeBtn.textContent = 'Apply resize';
                 adjustAll.checked = false;
                 optimizeAll.checked = false;
             }
@@ -2366,7 +2461,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         // Uploads / pastes / drops are ADDITIVE: they append to the current session.
-        // The refresh button in the header is the "clear all".
         async function handleFiles(files) {
             const incoming = Array.from(files || []).filter(isImageFile);
             const animatedInputs = incoming.filter(file => file.type === 'image/gif' || /\.gif$/i.test(file.name || '')).length;
@@ -2376,9 +2470,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
 
             const startIndex = imageStore.length;
-            const wasEmpty = startIndex === 0;
 
-            if (wasEmpty) {
+            if (!startIndex) {
                 loadedFileNameEl.textContent = '';
                 imageSelectorList.innerHTML = '';
                 canvasMessage.innerHTML = '<div class="loading-state"><div class="loader"></div><p class="empty-sub">Loading images…</p></div>';
@@ -2387,62 +2480,44 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 disableAllControls();
             }
 
-            const loadPromises = incoming.map((file, i) => new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const originalImg = new Image();
-                    originalImg.onload = () => {
-                        const currentImg = new Image();
-                        currentImg.onload = () => {
-                            const initialStateSrc = currentImg.src;
-                            resolve({
-                                id: `img-${Date.now()}-${startIndex + i}`,
-                                original: originalImg,
-                                current: currentImg,
-                                history: [initialStateSrc],
-                                historyPointer: 0,
-                                name: file.name.split('.')[0].replace(/[^a-zA-Z0-9_-]/g, '_') || `pasted_image_${startIndex + i}`,
-                                ext: file.name.split('.').pop().toLowerCase() || 'png',
-                                originalFileSizeBytes: file.size
-                            });
-                        };
-                        currentImg.onerror = () => reject(new Error(`Failed to load current state for ${file.name}`));
-                        currentImg.src = e.target.result;
+            const results = await Promise.allSettled(incoming.map(async (file, i) => {
+                const src = URL.createObjectURL(file);
+                try {
+                    const original = await imageFromSource(src);
+                    return {
+                        original, current: original, history: [src], historyPointer: 0,
+                        name: file.name.replace(/\.[^.]*$/, '').replace(/[^a-zA-Z0-9_-]/g, '_') || 'pasted_image_' + (startIndex + i),
+                        ext: file.name.split('.').pop().toLowerCase() || 'png',
+                        originalFileSizeBytes: file.size
                     };
-                    originalImg.onerror = () => reject(new Error(`Failed to load original ${file.name}`));
-                    originalImg.src = e.target.result;
-                };
-                reader.onerror = () => reject(new Error(`FileReader error for ${file.name}`));
-                reader.readAsDataURL(file);
+                } catch (error) {
+                    URL.revokeObjectURL(src);
+                    throw error;
+                }
             }));
-
-            try {
-                const loaded = await Promise.all(loadPromises);
-                imageStore = imageStore.concat(loaded);
+            const loaded = results.filter(result => result.status === 'fulfilled').map(result => result.value);
+            const skipped = incoming.length - loaded.length;
+            if (skipped) showNotification('Could not read ' + skipped + (skipped === 1 ? ' image.' : ' images.'), 'error');
+            if (loaded.length) {
+                const first = imageStore.length;
+                imageStore.push(...loaded);
                 populateImageSelector();
-
-                if (imageStore.length > 0) {
-                    setActiveImage(wasEmpty ? 0 : startIndex, false);
-                    if (!wasEmpty) {
-                        showNotification(`${loaded.length} image${loaded.length > 1 ? 's' : ''} added.`, 'success', 2000);
-                    }
-                    if (animatedInputs > 0) {
-                        showNotification('Animated GIFs are imported as a still frame.', 'info', 4500);
-                    }
+                if (pendingDrawing) {
+                    imageSelectorList.children[activeImageIndex].classList.add('active-image');
+                    enableAllControls();
                 } else {
-                    resetToEmptyState();
+                    setActiveImage(first);
                 }
-            } catch (error) {
-                console.error("Error loading images:", error);
-                showNotification(`Error loading images: ${error.message}`, 'error');
-                if (imageStore.length === 0) {
-                    canvasMessage.innerHTML = emptyStateHTML;
-                    canvasMessage.classList.remove('hidden');
-                }
+                if (first && !skipped) showNotification(loaded.length === 1 ? 'Image added.' : loaded.length + ' images added.', 'success', 2000);
+                if (animatedInputs > 0) showNotification('Animated GIFs are imported as a still frame.', 'info', 4500);
+            } else if (!imageStore.length) {
+                resetToEmptyState();
             }
         }
 
         function resetToEmptyState() {
+            document.body.classList.remove('editing');
+            controlPanel.classList.remove('open');
             if (isCropping) cancelCropMode();
             if (isDrawing) cancelDrawMode();
 
@@ -2503,7 +2578,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 thumbImg.src = imgData.current.src;
                 thumbImg.alt = label;
                 thumbImg.draggable = false;
-                item.appendChild(thumbImg);
+                const select = document.createElement('button');
+                select.appendChild(thumbImg);
+                item.appendChild(select);
 
                 const removeBtn = document.createElement('button');
                 removeBtn.type = 'button';
@@ -2513,11 +2590,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 removeBtn.innerHTML = '<svg class="icon icon-xs" aria-hidden="true"><use href="#i-x"></use></svg>';
                 removeBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    removeImage(index);
+                    if (!needsDrawingDecision()) removeImage(index);
                 });
                 item.appendChild(removeBtn);
 
-                item.addEventListener('click', () => setActiveImage(index, false));
+                select.addEventListener('click', () => {
+                    if (!needsDrawingDecision()) setActiveImage(index);
+                });
                 imageSelectorList.appendChild(item);
             });
 
@@ -2540,6 +2619,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (isDrawing) cancelDrawMode();
 
             const removed = imageStore[index];
+            URL.revokeObjectURL(removed.original.src);
             imageStore.splice(index, 1);
 
             if (imageStore.length === 0) {
@@ -2552,18 +2632,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 if (newIndex < 0 || newIndex >= imageStore.length) newIndex = 0;
 
                 populateImageSelector();
-                setActiveImage(newIndex, false);
+                setActiveImage(newIndex);
             }
 
             showNotification(`"${removed.name}.${removed.ext}" removed.`, 'info', 2000);
         }
 
-        function setActiveImage(index, shouldSaveState = true) {
+        function setActiveImage(index) {
             if (index < 0 || index >= imageStore.length) return;
             
             if (isCropping) cancelCropMode(); 
             if (isDrawing) cancelDrawMode();
 
+            document.body.classList.add('editing');
             activeImageIndex = index;
             canvasScale = 1.0; // Reset zoom on image change
             panX = 0;
@@ -2592,7 +2673,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             fileNameInput.value = `${activeImgData.name}_edited`; 
             enableAllControls(); 
             canvasMessage.classList.add('hidden');
-
+            if (getEl('tab-crop').classList.contains('active')) enterCropMode();
+            if (getEl('tab-draw').classList.contains('active')) enterDrawMode();
+            imageSelectorList.children[index]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
             updateUndoRedoButtons();
         }
         
@@ -2609,6 +2692,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         function applyCanvasTransform() {
             const effectiveScale = canvasScale * rotationPreviewFitScale();
+            getEl('zoomValue').textContent = imageCanvas.width
+                ? Math.round(100 * canvasViewport.clientWidth * effectiveScale / imageCanvas.width) + '%' : '';
             canvasViewport.style.transform = `translate(${panX}px, ${panY}px) scale(${effectiveScale}) rotate(${previewRotation}deg)`;
         }
 
@@ -2636,44 +2721,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 return;
             }
             canvasMessage.classList.add('hidden');
-            const localCanvasContainer = queryEl('.canvas-container'); 
-            if (!localCanvasContainer) { console.error("drawImageToCanvas: .canvas-container not found!"); return; }
-
-            const containerWidth = localCanvasContainer.clientWidth;
-            const containerHeight = localCanvasContainer.clientHeight;
-            
-            let baseDrawWidth = imageToDraw.width;
-            let baseDrawHeight = imageToDraw.height;
-            const imageAspectRatio = baseDrawWidth / baseDrawHeight;
-            
-            let displayWidth, displayHeight;
-            if (containerWidth / containerHeight > imageAspectRatio) {
-                displayHeight = containerHeight;
-                displayWidth = displayHeight * imageAspectRatio;
-            } else {
-                displayWidth = containerWidth;
-                displayHeight = displayWidth / imageAspectRatio;
-            }
-            
-            imageCanvas.width = Math.round(baseDrawWidth); 
-            imageCanvas.height = Math.round(baseDrawHeight);
-
-            canvasViewport.style.width = `${Math.round(displayWidth)}px`;
-            canvasViewport.style.height = `${Math.round(displayHeight)}px`;
-
-
-            ctx.clearRect(0, 0, imageCanvas.width, imageCanvas.height);
-
-            let filterString = '';
-            if (filters) {
-                if (filters.brightness !== 100) filterString += `brightness(${filters.brightness}%) `;
-                if (filters.contrast !== 100) filterString += `contrast(${filters.contrast}%) `;
-                if (filters.saturation !== 100) filterString += `saturate(${filters.saturation}%) `;
-                if (filters.grayscale !== 0) filterString += `grayscale(${filters.grayscale}%) `;
-            }
-            ctx.filter = filterString.trim();
+            imageCanvas.width = imageToDraw.width;
+            imageCanvas.height = imageToDraw.height;
+            imageCanvas.style.filter = filterStyle(filters);
             ctx.drawImage(imageToDraw, 0, 0, imageCanvas.width, imageCanvas.height);
-            ctx.filter = 'none'; 
 
             // The overlay uses image pixels as its backing coordinate system.
             // CSS and the shared viewport transform handle fit, zoom and pan.
@@ -2685,8 +2736,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     persistentDrawingLayer.height = imageCanvas.height;
                 }
             }
+            fitCanvas();
+        }
+
+        function fitCanvas() {
+            if (activeImageIndex === -1 || !imageCanvas.width || !imageCanvas.height) return;
+            const container = queryEl('.canvas-container');
+            const scale = Math.min(container.clientWidth / imageCanvas.width, container.clientHeight / imageCanvas.height);
+            canvasViewport.style.width = Math.max(1, Math.round(imageCanvas.width * scale)) + 'px';
+            canvasViewport.style.height = Math.max(1, Math.round(imageCanvas.height * scale)) + 'px';
             clampPan();
             applyCanvasTransform();
+            if (isCropping) updateCropVisuals();
         }
 
         function drawImageToCanvasWithFilters(imageToDraw, filtersToApply) {
@@ -2717,7 +2778,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 activeImgData.current = newCurrentImage; 
                 activeImgData.history = [newCurrentImage.src]; 
                 activeImgData.historyPointer = 0;
-                setActiveImage(activeImageIndex, false); 
+                setActiveImage(activeImageIndex);
                 resetTempAdjustmentFilters(); 
                 showNotification(`"${activeImgData.name}.${activeImgData.ext}" reset to original.`);
             };
@@ -2801,7 +2862,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         resizeAll.addEventListener('change', () => {
-            applyResizeBtn.textContent = resizeAll.checked ? 'Apply Percentage to All' : 'Apply Resize to Active';
+            applyResizeBtn.textContent = resizeAll.checked ? 'Apply Percentage to All' : 'Apply resize';
         });
 
         applyResizeBtn.addEventListener('click', async () => {
@@ -3076,6 +3137,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             document.removeEventListener('touchend', onCropEnd);
         }
 
+        cancelCropBtn.addEventListener('click', () => queryEl('[data-tab="resize"]').click());
+
         applyCropBtn.addEventListener('click', async () => {
             if (activeImageIndex === -1 || !isCropping) return;
             const imgData = imageStore[activeImageIndex];
@@ -3087,8 +3150,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             cancelCropMode();
             try {
                 imgData.current = await imageFromSource(tempCanvas.toDataURL());
-                saveState('Crop');
-                setActiveImage(activeImageIndex);
+                const index = imageStore.indexOf(imgData);
+                if (index < 0) return;
+                saveState('Crop', index);
+                if (index !== activeImageIndex) return refreshThumbnail(index);
+                setActiveImage(index);
+                cancelCropMode();
                 showNotification('Image cropped successfully!', 'success');
             } catch (error) {
                 showNotification(error.message, 'error');
@@ -3105,6 +3172,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
         
         function resetTempAdjustmentFilters(shouldRedraw = true) {
+             imageCanvas.style.filter = 'none';
              tempFilters = { brightness: 100, contrast: 100, saturation: 100, grayscale: 0 };
              resetAdjustmentControls(); 
              if (shouldRedraw && activeImageIndex !== -1 && imageStore[activeImageIndex]) {
@@ -3124,8 +3192,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 contrastValue.textContent = tempFilters.contrast;
                 saturationValue.textContent = tempFilters.saturation;
                 grayscaleValue.textContent = tempFilters.grayscale;
-                
-                drawImageToCanvasWithFilters(imageStore[activeImageIndex].current, tempFilters);
+                imageCanvas.style.filter = filterStyle(tempFilters);
             });
         });
         
@@ -3138,17 +3205,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             showNotification('Adjustments preview reset.', 'info', 1500);
         });
 
+        function filterStyle(filters) {
+            if (!filters) return 'none';
+            const { brightness, contrast, saturation, grayscale } = filters;
+            return [
+                brightness !== 100 && `brightness(${brightness}%)`,
+                contrast !== 100 && `contrast(${contrast}%)`,
+                saturation !== 100 && `saturate(${saturation}%)`,
+                grayscale && `grayscale(${grayscale}%)`
+            ].filter(Boolean).join(' ') || 'none';
+        }
+
         function filteredCanvas(image, filters) {
             const tempCanvas = document.createElement('canvas');
             tempCanvas.width = image.width;
             tempCanvas.height = image.height;
             const tempCtx = tempCanvas.getContext('2d');
-            let filterString = '';
-            if (filters.brightness !== 100) filterString += `brightness(${filters.brightness}%) `;
-            if (filters.contrast !== 100) filterString += `contrast(${filters.contrast}%) `;
-            if (filters.saturation !== 100) filterString += `saturate(${filters.saturation}%) `;
-            if (filters.grayscale !== 0) filterString += `grayscale(${filters.grayscale}%) `;
-            tempCtx.filter = filterString.trim();
+            tempCtx.filter = filterStyle(filters);
             tempCtx.drawImage(image, 0, 0);
             tempCtx.filter = 'none';
             return tempCanvas;
@@ -3257,15 +3330,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         });
 
         // --- DRAWING LOGIC ---
-        const drawToolButtons = { pen: penToolBtn, line: lineToolBtn, arrow: arrowToolBtn, rect: rectToolBtn, ellipse: ellipseToolBtn, text: textToolBtn };
+        const drawToolButtons = { redact: getEl('redactTool'), pen: penToolBtn, line: lineToolBtn, arrow: arrowToolBtn, rect: rectToolBtn, ellipse: ellipseToolBtn, text: textToolBtn };
         function setDrawingTool(tool) {
             drawingTool = tool;
+            getEl('strokeOptions').classList.toggle('hidden', tool === 'redact');
+            getEl('redactHelp').classList.toggle('hidden', tool !== 'redact');
             Object.keys(drawToolButtons).forEach(name => drawToolButtons[name].classList.toggle('active', name === tool));
             textOptions.classList.toggle('hidden', tool !== 'text');
             lineWidthSlider.closest('div').classList.toggle('hidden', tool === 'text');
         }
         Object.keys(drawToolButtons).forEach(name => {
-            drawToolButtons[name].addEventListener('click', () => setDrawingTool(name));
+            drawToolButtons[name].addEventListener('click', () => {
+                if (!isDrawing) enterDrawMode();
+                setDrawingTool(name);
+            });
         });
         lineWidthSlider.addEventListener('input', () => {
             lineWidthValue.textContent = lineWidthSlider.value;
@@ -3298,6 +3376,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         function cancelDrawMode() {
             if (!isDrawing) return;
+            pendingDrawing = false;
+            isPainting = false;
             isDrawing = false;
             
             drawCtx.clearRect(0, 0, drawingCanvas.width, drawingCanvas.height);
@@ -3320,7 +3400,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         cancelDrawBtn.addEventListener('click', cancelDrawMode);
 
         applyDrawBtn.addEventListener('click', () => {
-            if (activeImageIndex === -1 || !imageStore[activeImageIndex] || !persistentDrawingLayer) return;
+            if (!pendingDrawing || !imageStore[activeImageIndex] || !persistentDrawingLayer) return;
             const activeImgData = imageStore[activeImageIndex];
 
             const tempCanvas = document.createElement('canvas');
@@ -3333,7 +3413,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const newImageWithDrawing = new Image();
             newImageWithDrawing.onload = () => {
                 activeImgData.current = newImageWithDrawing;
-                saveState("Drawing Applied");
+                const index = imageStore.indexOf(activeImgData);
+                if (index < 0) return;
+                saveState("Drawing Applied", index);
+                if (index !== activeImageIndex) {
+                    refreshThumbnail(index);
+                    return;
+                }
+                pendingDrawing = false;
                 
                 // Manually update UI instead of calling setActiveImage to avoid exiting draw mode
                 drawImageToCanvas(activeImgData.current);
@@ -3402,6 +3489,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             layerContext.fillStyle = drawColorInput.value;
             layerContext.fillText(textValue, x, y);
             layerContext.restore();
+            pendingDrawing = true;
             drawCtx.clearRect(0, 0, drawingCanvas.width, drawingCanvas.height);
             drawCtx.drawImage(persistentDrawingLayer, 0, 0);
         }
@@ -3476,6 +3564,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
             persistentCtx.clearRect(0, 0, persistentDrawingLayer.width, persistentDrawingLayer.height);
             persistentCtx.drawImage(drawingCanvas, 0, 0);
+            pendingDrawing = true;
         }
         
         drawingCanvas.addEventListener('mousedown', onDrawStart);
@@ -3502,6 +3591,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         function drawShape(tool, ctx, from, to, color, width) {
+            if (tool === 'redact') {
+                const left = Math.floor(Math.min(from.x, to.x));
+                const top = Math.floor(Math.min(from.y, to.y));
+                ctx.fillStyle = '#000';
+                ctx.fillRect(left, top, Math.ceil(Math.max(from.x, to.x)) - left, Math.ceil(Math.max(from.y, to.y)) - top);
+                return;
+            }
             if (tool === 'arrow') { drawArrow(ctx, from.x, from.y, to.x, to.y, color, width); return; }
             ctx.strokeStyle = color;
             ctx.lineWidth = width;
@@ -3649,12 +3745,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         async function renderOutput(imageData, options, name) {
-            const dataUrl = await processImageForOptimization(imageData.current, options);
-            const blob = await dataURLtoBlob(dataUrl);
-            const decoded = new Image();
-            decoded.src = dataUrl;
-            await decoded.decode();
-            return { blob, name, width: decoded.width, height: decoded.height,
+            const { blob, width, height } = await processImageForOptimization(imageData.current, options);
+            return { blob, name, width, height,
                 originalBytes: imageData.originalFileSizeBytes,
                 targetKb: options.targetKb };
         }
@@ -3669,8 +3761,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 const outputs = [];
                 for (const [index, job] of jobs.entries()) {
                     status.textContent = `Processing ${index + 1} of ${jobs.length}…`;
-                    // Let the progress message paint before synchronous canvas encoding.
-                    await new Promise(resolve => setTimeout(resolve, 0));
                     outputs.push(await renderOutput(job.image, job.options, job.name));
                 }
                 if (preview) {
@@ -3730,13 +3820,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 canvas.height = height;
                 context.drawImage(img, 0, 0, width, height);
                 const encode = async q => {
-                    const url = canvas.toDataURL(format, q);
-                    if (!url.startsWith(`data:${format};`)) throw new Error('This browser cannot export the selected format.');
-                    return { url, bytes: (await dataURLtoBlob(url)).size };
+                    const blob = await encodeCanvas(canvas, format, q);
+                    return { blob, bytes: blob.size, width, height };
                 };
-                if (!targetKb) return (await encode(quality)).url;
+                if (!targetKb) return encode(quality);
                 const highest = await encode(1);
-                if (highest.bytes <= targetBytes) return highest.url;
+                if (highest.bytes <= targetBytes) return highest;
                 // PNG has no quality setting; meet its target by reducing dimensions.
                 const lowest = format === 'image/png' ? highest : await encode(0.1);
                 if (lowest.bytes <= targetBytes) {
@@ -3747,7 +3836,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         if (result.bytes <= targetBytes) { best = result; low = mid; }
                         else high = mid;
                     }
-                    return best.url;
+                    return best;
                 }
                 if (!allowResize && format !== 'image/png') {
                     throw new Error(`At ${width} × ${height} px, output at 10% quality is ${formatBytes(lowest.bytes)}, above your ${targetKb} KB target. Enable "Allow smaller dimensions" or increase the target.`);
@@ -3800,7 +3889,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             canvas.width = output.width;
             canvas.height = output.height;
             canvas.getContext('2d').drawImage(source, 0, 0, output.width, output.height);
-            previewSource = canvas.toDataURL('image/png');
+            previewSource = URL.createObjectURL(await encodeCanvas(canvas, 'image/png'));
             previewImage.src = URL.createObjectURL(output.blob);
             previewOutput.url = previewImage.src;
             previewSummary.textContent = outputSummary(output);
@@ -3834,6 +3923,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         outputPreview.addEventListener('close', () => {
             if (previewOutput) URL.revokeObjectURL(previewOutput.url);
             previewOutput = null;
+            if (previewSource) URL.revokeObjectURL(previewSource);
             previewSource = '';
             previewImage.removeAttribute('src');
         });
@@ -3984,7 +4074,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         async function activeImageBlob(format = fileFormatSelect.value) {
             const imageData = imageStore[activeImageIndex];
-            const dataUrl = await processImageForOptimization(imageData.current, {
+            const { blob } = await processImageForOptimization(imageData.current, {
                 maxWidth: imageData.current.width,
                 maxHeight: imageData.current.height,
                 format,
@@ -3992,7 +4082,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 targetKb: parseFloat(targetFileSizeInput.value),
                 allowResize: exportAllowResize.checked
             });
-            return dataURLtoBlob(dataUrl);
+            return blob;
         }
 
         copyImageButton.addEventListener('click', async () => {
@@ -4056,7 +4146,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         });
 
         canvasHost.addEventListener('wheel', (event) => {
-            if (activeImageIndex === -1 || isCropping || isDrawing) return;
+            if (activeImageIndex === -1 || isCropping || isDrawing || event.target.closest('#imageSelectorContainer')) return;
             event.preventDefault();
             setCanvasScale(canvasScale * (event.deltaY < 0 ? 1.12 : 1 / 1.12));
         }, { passive: false });
@@ -4182,27 +4272,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             fullscreenBtn.title = label;
             fullscreenBtn.setAttribute('aria-label', label);
 
-            // The stage changes size on enter/exit — refit the image (and the
-            // crop box) using the same path the window resize handler uses.
-            debouncedRedraw();
         });
-        
-        // --- WINDOW RESIZE ---
-        const debouncedRedraw = debounce(() => {
-            adjustLayoutForViewport();
-            if (activeImageIndex !== -1 && imageStore[activeImageIndex]) { 
-                drawImageToCanvasWithFilters(imageStore[activeImageIndex].current, tempFilters); 
-                if (isCropping) {
-                    // Re-initialize crop to fit new layout
-                    cancelCropMode();
-                    enterCropMode();
-                }
-            }
-        }, 250); 
 
-        window.addEventListener('resize', debouncedRedraw);
+        // A panel, fullscreen change or rotation only changes display geometry.
+        new ResizeObserver(fitCanvas).observe(queryEl('.canvas-container'));
     });
     </script>
-    <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e135a7bceccf4977997c0bb875fff165"}'></script><!-- End Cloudflare Web Analytics -->
+    <script>
+        // A downloaded copy makes no network requests.
+        if (location.protocol === 'https:') {
+            const beacon = document.createElement('script');
+            beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+            beacon.dataset.cfBeacon = '{"token": "e135a7bceccf4977997c0bb875fff165"}';
+            document.head.appendChild(beacon);
+        }
+    </script>
 </body>
 </html>
