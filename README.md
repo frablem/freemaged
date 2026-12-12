@@ -2,6 +2,15 @@
 
 Freemaged is a free, lightweight, and privacy-focused image editor that runs directly in your browser. All processing happens on your device, which means your images are never uploaded to a server. It's fast, secure, and ready when you are.
 
+## Quick start
+
+Drop one or more images, paste from the clipboard, or press `Ctrl+O` / `Cmd+O` to open files. **Edit Javier** opens the orange Spanish greyhound on the start screen as a transparent PNG.
+
+- Pick a tool on the left. On phones, tap a tool along the bottom, then tap it again to hide its settings.
+- Use **Resize** for exact dimensions or quick percentages. With several images open, you can apply the same percentage to all of them.
+- To hide sensitive details, choose **Draw** and **Redact with solid black**. Cover the entire area, select **Apply Drawing**, and check the exported copy. The original and undo history remain available until you remove the image or clear the session.
+- Choose **Export** for a single download or a batch ZIP. Enter an optional target size in KB and preview the result before downloading.
+
 ## Development
 
 The project uses hand-written CSS and vanilla JavaScript with zero dependencies — no build step, no frameworks, no CDNs. Styles, inline SVG icons and scripts all live inside the `index.html` and `about/index.html` files, so both pages work fully offline.
@@ -41,6 +50,8 @@ If you prefer to run the editor offline, you can download the project and open i
 - **v2.2.2:** Made target file size the main export control across formats. Manual JPG/WEBP quality is under Advanced and only available without a target; export guidance explains automatic compression and dimension changes.
 
 - **v2.3:** Square controls and matching angular icons, a true-black OLED dark theme, neutral light colors, compact tool navigation, a locally embedded Barlow Condensed wordmark, and simpler visual hierarchy across the editor and About page.
+
+- **v3.0** – A new start screen with Javier the editable pixel galgo, a desktop tool rail, mobile controls below the canvas, keyboard-accessible thumbnails, live zoom percentage, transparency checkerboard, quick resize buttons, and solid redaction. Imported files use local object URLs. Filter previews and panel resizing avoid full-resolution canvas redraws. Exports use asynchronous binary encoding with verified byte targets. Opening the editor directly from disk skips analytics.
 
 ## Made by
 
