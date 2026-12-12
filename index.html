@@ -1799,7 +1799,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     </button>
                     <p class="paste-tip">or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd></p>
                 </div>
-                <button class="sample" id="trySample" aria-label="Edit the galgo (Spanish greyhound sample image)">
+                <button class="sample" id="trySample" aria-label="Edit Javier (Spanish greyhound sample image)">
                     <svg id="pixelGalgo" xmlns="http://www.w3.org/2000/svg" width="1600" height="1344" viewBox="0 0 100 84" shape-rendering="crispEdges" aria-hidden="true">
                         <defs>
                             <pattern id="dither" width="2" height="2" patternUnits="userSpaceOnUse">
@@ -1869,7 +1869,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                             <path fill="#ffe3b4" d="M45 58h3v1h-2v2h-1Z"/>
                         </g>
                     </svg>
-                    <span class="sample-caption">Edit the galgo <span aria-hidden="true">↗</span></span>
+                    <span class="sample-caption">Edit Javier <span aria-hidden="true">↗</span></span>
                 </button>
             </div>
         </div>
@@ -2318,7 +2318,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     canvas.height = sample.height;
                     canvas.getContext('2d').drawImage(sample, 0, 0);
                     const blob = await encodeCanvas(canvas, 'image/png');
-                    await handleFiles([new File([blob], 'Galgo.png', { type: blob.type })]);
+                    await handleFiles([new File([blob], 'Javier.png', { type: blob.type })]);
                 } catch {
                     showNotification('Could not open the sample image.', 'error');
                 }

@@ -4,7 +4,7 @@ Freemaged is a free, lightweight, and privacy-focused image editor that runs dir
 
 ## Quick start
 
-Drop one or more images, paste from the clipboard, or press `Ctrl+O` / `Cmd+O` to open files. **Edit the galgo** opens the orange Spanish greyhound on the start screen as a transparent PNG.
+Drop one or more images, paste from the clipboard, or press `Ctrl+O` / `Cmd+O` to open files. **Edit Javier** opens the orange Spanish greyhound on the start screen as a transparent PNG.
 
 - Pick a tool on the left. On phones, tap a tool along the bottom, then tap it again to hide its settings.
 - Use **Resize** for exact dimensions or quick percentages. With several images open, you can apply the same percentage to all of them.
@@ -51,7 +51,7 @@ If you prefer to run the editor offline, you can download the project and open i
 
 - **v2.3:** Square controls and matching angular icons, a true-black OLED dark theme, neutral light colors, compact tool navigation, a locally embedded Barlow Condensed wordmark, and simpler visual hierarchy across the editor and About page.
 
-- **v3.0** – A new start screen with an editable pixel galgo, a desktop tool rail, mobile controls below the canvas, keyboard-accessible thumbnails, live zoom percentage, transparency checkerboard, quick resize buttons, and solid redaction. Imported files use local object URLs. Filter previews and panel resizing avoid full-resolution canvas redraws. Exports use asynchronous binary encoding with verified byte targets. Opening the editor directly from disk skips analytics.
+- **v3.0** – A new start screen with Javier the editable pixel galgo, a desktop tool rail, mobile controls below the canvas, keyboard-accessible thumbnails, live zoom percentage, transparency checkerboard, quick resize buttons, and solid redaction. Imported files use local object URLs. Filter previews and panel resizing avoid full-resolution canvas redraws. Exports use asynchronous binary encoding with verified byte targets. Opening the editor directly from disk skips analytics.
 
 ## Made by
 
